@@ -688,6 +688,7 @@ if(window.self!==window.top)document.documentElement.classList.add('framed');
 if(DEMO){D=dadosDemo();const m=location.hash.match(/demo-(inicio|dose|diario|ciclo|peso|mais)/);if(m)aba=m[1];iniciar()}
 else if(!A)telaEntrar('');
 else{iniciar();puxaNuvem().then(m=>{if(m&&D.ok)render()});confere()}
+setInterval(()=>{if(document.visibilityState==='visible'&&!DEMO&&A)confere()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!DEMO&&A){confere();if(aba==='inicio'&&!$('#app').hidden)rInicio()}else if(document.visibilityState==='hidden')enviaNuvem()});
 }
 </script>
