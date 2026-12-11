@@ -128,6 +128,9 @@ nav.tab button.on{color:var(--wine)}
 .veil.on{opacity:1}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:26px 26px 0 0;max-height:92vh;overflow:auto;padding:10px 18px calc(22px + var(--safe-b));transform:translateY(100%);transition:transform .25s ease}
 .sheet.on{transform:none}
+#tourOv{position:fixed;inset:0;z-index:40}
+#tourOv .tHole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(22,16,21,.62);outline:3px solid #fff;transition:all .25s}
+#tourOv .tBox{position:fixed;left:14px;right:14px;max-width:460px;margin:0 auto;background:var(--card);border-radius:22px;padding:18px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
 .sheet .grab{width:44px;height:5px;border-radius:9px;background:#d9c7d2;margin:0 auto 14px}
 .sheet .in3{max-width:560px;margin:0 auto}
 .toast{position:fixed;left:50%;top:calc(14px + var(--safe-t));transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;z-index:40;pointer-events:none;max-width:90vw;text-align:center}
@@ -315,7 +318,7 @@ function telaEntrar(msg,etapa='email',email=''){
   if(etapa==='email')corpo=`<form class="stack" id="fE"><div><label class="l" for="em">E-mail da compra</label><input class="in" id="em" type="email" autocomplete="email" inputmode="email" required value="${esc(email)}" placeholder="seuemail@exemplo.com"></div>${err}<button class="btn" type="submit">Entrar</button></form>
     <p class="sm mut" style="margin-top:18px">Ainda não tem o Dose Leve? <a href="${VENDAS}" style="color:var(--wine);font-weight:700">Conheça aqui</a>. Quer só olhar? <a href="#demo" id="vDemo" style="color:var(--wine);font-weight:700">Ver demonstração</a>.</p>`;
   if(etapa==='codigo')corpo=`<form class="stack" id="fC"><p style="margin:0">Este e-mail já foi ativado em outro aparelho. Digite o seu <b>código de acesso</b> para entrar aqui. O outro aparelho será desconectado.</p>
-    <div><label class="l" for="cod">Código de acesso</label><input class="in" id="cod" autocomplete="one-time-code" autocapitalize="characters" placeholder="LEVE-XXXX-XXXX" required></div>${err}<button class="btn" type="submit">Entrar</button>
+    <div><label class="l" for="cod">Código de acesso</label><input class="in" id="cod" autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="14" placeholder="LEVE-XXXX-XXXX" required style="text-transform:uppercase;letter-spacing:.06em"></div>${err}<button class="btn" type="submit">Entrar</button>
     <button class="btn soft" type="button" id="perdi">Perdi meu código</button><button class="btn ghost" type="button" id="volta">Usar outro e-mail</button></form>`;
   if(etapa==='pedido')corpo=`<form class="stack" id="fP"><p style="margin:0">Sem problema! Digite o <b>número do pedido</b> que a Kiwify mandou para o seu e-mail quando você comprou (procure por "Kiwify" na sua caixa de entrada).</p>
     <div><label class="l" for="ped">Número do pedido</label><input class="in" id="ped" autocapitalize="characters" required placeholder="Ex.: A1B2C3D"></div>${err}<button class="btn" type="submit">Recuperar meu acesso</button>
@@ -324,10 +327,14 @@ function telaEntrar(msg,etapa='email',email=''){
   const pi=$('#pIOS');if(pi)pi.onclick=()=>{pularIOS=true;telaEntrar(msg,etapa,email)};
   const vd=$('#vDemo');if(vd)vd.onclick=e=>{e.preventDefault();location.hash='demo';location.reload()};
   const fe=$('#fE');if(fe)fe.onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim().toLowerCase();await tentar(em,'',fe)};
-  const fc=$('#fC');if(fc){fc.onsubmit=async e=>{e.preventDefault();await tentar(email,$('#cod').value,fc)};$('#perdi').onclick=()=>telaEntrar('','pedido',email);$('#volta').onclick=()=>telaEntrar('','email','')}
+  const fc=$('#fC');if(fc){const ci=$('#cod');ci.addEventListener('input',e=>mascaraCod(ci,e));
+    fc.onsubmit=async e=>{e.preventDefault();let c=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length===8)c='LEVE'+c;await tentar(email,fmtCod(c,false),fc)};$('#perdi').onclick=()=>telaEntrar('','pedido',email);$('#volta').onclick=()=>telaEntrar('','email','')}
   const fp=$('#fP');if(fp)fp.onsubmit=async e=>{e.preventDefault();const b=fp.querySelector('button[type=submit]');b.disabled=true;b.textContent='Conferindo…';
     try{const r=await rpc('dl_recuperar',{p_email:email,p_pedido:$('#ped').value,p_aparelho:aparelho()});if(r.ok)return entrouCom(email,r);telaEntrar(erroTxt(r.erro),'pedido',email)}catch(x){telaEntrar('Sem conexão com a internet. Confira e tente de novo.','pedido',email)}};
 }
+/* Código LEVE-XXXX-XXXX: o tracinho entra sozinho enquanto a pessoa digita */
+function fmtCod(c,fim){c=c.slice(0,12);let s=c.match(/.{1,4}/g)?.join('-')||'';if(fim&&c.length%4===0&&c.length>0&&c.length<12)s+='-';return s}
+function mascaraCod(el,e){const apagando=/^delete/.test(e&&e.inputType||'');el.value=fmtCod(el.value.toUpperCase().replace(/[^A-Z0-9]/g,''),!apagando)}
 function erroTxt(e){return({nao_encontrado:'Não encontramos uma compra com este e-mail. Confira se é o mesmo e-mail da compra. Comprou agora no Pix ou boleto? Espere uns minutinhos até o pagamento ser aprovado e tente de novo.',
   bloqueada:'Este acesso está bloqueado (pedido reembolsado ou cancelado). Se for um engano, fale com o suporte.',codigo_errado:'Código não confere. Confira as letras e os números, ou toque em "Perdi meu código".',
   pedido_errado:'Esse número de pedido não confere com este e-mail. Confira no e-mail da Kiwify.',limite_trocas:'Este acesso já trocou de aparelho muitas vezes neste mês. Fale com o suporte que a gente libera para você.',dados:'Digite um e-mail válido.'})[e]||'Não deu certo agora. Tente de novo em instantes.'}
@@ -379,7 +386,7 @@ function onboarding(passo=0){
 let aba='inicio';
 function iniciar(){if(!D.ok)return onboarding(0);$('#gate').hidden=true;$('#app').hidden=false;
   $('#demoBar').innerHTML=DEMO&&window.self===window.top?`<div class="demo">Demonstração: explore à vontade, nada fica salvo. <a href="${VENDAS}">Quero o meu</a></div>`:'';
-  render()}
+  render();if(!boasVindas.feito){boasVindas.feito=true;boasVindas()}}
 function render(){({inicio:rInicio,dose:rDose,diario:rDiario,ciclo:rCiclo,peso:rPeso,mais:rMais})[aba]();
   document.querySelectorAll('section[id^=v-]').forEach(s=>s.hidden=s.id!=='v-'+aba);
   document.querySelectorAll('nav.tab button').forEach(b=>b.classList.toggle('on',b.dataset.t===aba));
@@ -626,13 +633,14 @@ function rMais(){
     <div class="li" data-m="frasco"><span>Meu frasco e seringa</span>${ic('chev')}</div>
     <div class="li" data-m="perfil"><span>Meus dados e metas</span>${ic('chev')}</div>
     <div class="li" data-m="conta"><span>Minha conta e código</span>${ic('chev')}</div>
+    <div class="li" data-m="tour"><span>Conhecer o app (tour)</span>${ic('chev')}</div>
     <div class="li" data-m="instalar"><span>Instalar no celular</span>${ic('chev')}</div>
     <div class="li" data-m="avaliar"><span>Avaliar o Dose Leve</span>${ic('chev')}</div>
     <a class="li" style="color:inherit;text-decoration:none" href="${zap('Oi! Uso o Dose Leve e preciso de ajuda.')}" target="_blank" rel="noopener"><span>Falar com o suporte</span>${ic('chev')}</a>
   </div></div>
   <div class="card"><h3 style="margin-bottom:4px">Dicas para o seu tratamento</h3>${TIPS.map(t=>`<details class="tip"><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join('')}</div>
   <p class="xs mut" style="text-align:center;margin:4px 12px">O Dose Leve ajuda você a se organizar. Ele não substitui a orientação do seu médico: siga sempre a dose e a diluição que ele indicou.</p>`;
-  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>({frasco:sheetFrasco,perfil:sheetPerfil,conta:sheetConta,instalar:sheetInstalar,avaliar:sheetAvaliar})[b.dataset.m]());
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>({frasco:sheetFrasco,perfil:sheetPerfil,conta:sheetConta,instalar:sheetInstalar,avaliar:sheetAvaliar,tour:()=>tour(0)})[b.dataset.m]());
 }
 function sheetAvaliar(){let est=0;abreSheet(`<h2 style="margin-bottom:6px">O que você está achando?</h2><p class="sm mut" style="margin:0 0 12px">Sua opinião me ajuda a deixar o Dose Leve cada vez melhor.</p><div class="stack">
   <div class="row" id="st" style="gap:6px">${[1,2,3,4,5].map(i=>`<button type="button" data-e="${i}" aria-label="${i} estrelas" style="border:0;background:none;font-size:38px;line-height:1;color:#e8d6df;cursor:pointer;min-height:48px">★</button>`).join('')}</div>
@@ -673,6 +681,35 @@ function sheetInstalar(){abreSheet(`<h2 style="margin-bottom:14px">Deixe o Dose 
   <div class="card"><h3 style="margin-bottom:6px">Android</h3><p class="sm" style="margin:0">Abra no <b>Chrome</b>. Toque nos <b>3 pontinhos</b> lá em cima e depois em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p></div>
   ${instalar?'<button class="btn" id="ib">Instalar agora</button>':''}<button class="btn soft" id="ic">Fechar</button></div>`,r=>{r.querySelector('#ic').onclick=fechaSheet;const b=r.querySelector('#ib');if(b)b.onclick=async()=>{instalar.prompt();instalar=null;fechaSheet()}})}
 let instalar=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalar=e});
+
+/* ======= boas-vindas (toda vez que abre fora do app instalado) e tour ======= */
+const isAndroid=/android/i.test(navigator.userAgent);
+function boasVindas(){if((DEMO&&!/boas/.test(location.search))||window.self!==window.top)return;
+  const jaTour=store.get('doseleve.tour',false);
+  if(standalone){if(!jaTour)setTimeout(()=>abreSheet(`<h2 style="margin-bottom:6px">Bem-vinda ao Dose Leve 💜</h2><p class="sm mut" style="margin:0 0 14px">Quer conhecer rapidinho o que cada parte do app faz? Leva menos de 1 minuto.</p><div class="stack"><button class="btn" id="bvT">Fazer o tour</button><button class="btn ghost" id="bvP">Pular</button></div>`,r=>{r.querySelector('#bvT').onclick=()=>{fechaSheet();setTimeout(tour,300)};r.querySelector('#bvP').onclick=()=>{store.set('doseleve.tour',true);fechaSheet()}}),400);return}
+  const ios=`<div class="card"><h3 style="margin-bottom:8px">📱 iPhone</h3><ol class="sm" style="margin:0;padding-left:20px;line-height:1.6"><li>Abra este link no <b>Safari</b></li><li>Toque em <b>Compartilhar</b> (o quadrado com a setinha para cima, embaixo da tela)</li><li>Role e toque em <b>Adicionar à Tela de Início</b> › <b>Adicionar</b></li><li>Abra o Dose Leve pelo <b>ícone novo</b> e entre com o seu e-mail</li></ol></div>`;
+  const and=`<div class="card"><h3 style="margin-bottom:8px">🤖 Android</h3><ol class="sm" style="margin:0;padding-left:20px;line-height:1.6"><li>Abra este link no <b>Chrome</b></li><li>Toque nos <b>3 pontinhos</b> lá em cima, à direita</li><li>Toque em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>)</li><li>Abra o Dose Leve pelo <b>ícone novo</b></li></ol></div>`;
+  setTimeout(()=>abreSheet(`<h2 style="margin-bottom:6px">Deixe o Dose Leve como app no celular</h2><p class="sm mut" style="margin:0 0 14px">Assim ele fica na tela inicial, abre mais rápido e funciona como um aplicativo de verdade.</p><div class="stack">
+    ${isAndroid?and+ios:ios+and}${instalar?'<button class="btn" id="bvI">Instalar agora</button>':''}
+    <button class="btn ${instalar?'soft':''}" id="bvT">Conhecer o app (tour rápido)</button><button class="btn ghost" id="bvP">Pular</button></div>`,r=>{
+    r.querySelector('#bvT').onclick=()=>{fechaSheet();setTimeout(tour,300)};r.querySelector('#bvP').onclick=fechaSheet;
+    const b=r.querySelector('#bvI');if(b)b.onclick=async()=>{instalar.prompt();instalar=null;fechaSheet()}}),400)}
+const PASSOS=[
+  ['inicio',null,'Início','Seu resumo do dia: quando é a próxima dose, quanto puxar na seringa, a água de hoje, seu peso e seu ciclo. Toque nos cartões para ir direto a cada parte.'],
+  ['dose','dose','Dose','Aqui você vê <b>quantos tracinhos puxar</b> na sua seringa (30, 50 ou 100), treina puxando o êmbolo e registra cada aplicação com o local do corpo.'],
+  ['diario','diario','Diário','O seu caderninho: Dia 1, Dia 2… Anote como você se sentiu, sintomas e conquistas. O botão <b>+</b> cria uma anotação nova.'],
+  ['ciclo','ciclo','Ciclo','Marque quando menstruar, o fluxo e os sintomas. O app calcula a próxima menstruação e o período fértil, e avisa quando não é bom se pesar por causa do inchaço.'],
+  ['peso','peso','Peso','Registre suas pesagens e acompanhe o gráfico e quanto falta para a sua meta.'],
+  ['mais','mais','Mais','Ajuste o frasco e a seringa, seus dados, veja seu código de acesso, leia as dicas e fale com o suporte. O tour também fica aqui, se quiser rever.']];
+function tour(i=0){const ov=$('#tourOv')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'tourOv'}));
+  if(i>=PASSOS.length){ov.remove();store.set('doseleve.tour',true);aba='inicio';render();scrollTo(0,0);toast('Pronto! Agora é com você 💜');return}
+  const [ab,bt,tt,tx]=PASSOS[i];aba=ab;render();scrollTo(0,0);
+  const alvo=document.querySelector(`nav.tab button[data-t="${ab}"]`);const rc=alvo.getBoundingClientRect();
+  ov.innerHTML=`<div class="tHole" style="left:${rc.left-4}px;top:${rc.top-4}px;width:${rc.width+8}px;height:${rc.height+8}px"></div>
+    <div class="tBox" style="bottom:${innerHeight-rc.top+18}px"><div class="xs" style="color:var(--rose);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">Passo ${i+1} de ${PASSOS.length}</div>
+    <h3 style="margin:0 0 6px">${tt}</h3><p class="sm" style="margin:0 0 14px">${tx}</p>
+    <div style="display:flex;gap:8px"><button class="btn ghost" id="tPula" style="flex:1">Pular</button><button class="btn" id="tProx" style="flex:2">${i===PASSOS.length-1?'Terminar':'Próximo'}</button></div></div>`;
+  $('#tProx').onclick=()=>tour(i+1);$('#tPula').onclick=()=>tour(PASSOS.length)}
 
 /* ======= demonstração ======= */
 function dadosDemo(){const d=novo();d.ok=true;d.perfil={nome:'Ana',altura:165,meta:70,dia:new Date().getDay()};d.frasco={mg:60,ml:2,conc:30,aberto:addD(today(),-20),seringa:50};d.dose=5;
