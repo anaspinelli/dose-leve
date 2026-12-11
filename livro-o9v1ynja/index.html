@@ -697,7 +697,7 @@ function inicia(){
   mostra();escala();
   setTimeout(()=>{const d=document.getElementById('dica');if(d)d.style.opacity=0},4000);
 }
-const espera=setInterval(()=>{if(document.body.dataset.ok==='1'){clearInterval(espera);inicia()}},100);
+const espera=setInterval(()=>{if(document.body.dataset.ok==='1'){clearInterval(espera);document.title='100 Receitas Nutritivas para quem toma Mounjaro';inicia()}},100);
 })();
 
 </script>
