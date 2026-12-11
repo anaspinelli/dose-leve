@@ -1,0 +1,17 @@
+{
+  "name": "100 Receitas Nutritivas",
+  "short_name": "100 Receitas",
+  "description": "Seu livro de receitas para quem toma Mounjaro.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2a1d14",
+  "theme_color": "#2a1d14",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
