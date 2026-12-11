@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dose Leve</title>
+<meta name="description" content="Sua dose certa na seringa, seu diário e seu emagrecimento num app só.">
+<meta name="theme-color" content="#4a1d4f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dose Leve">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#fbf7f9;--card:#fff;--ink:#161015;--mut:#7a6a74;--line:#ecdfe7;--soft:#f5eaf0;--plum:#4a1d4f;--wine:#7a1f3e;--rose:#c0416f;--ok:#2e7d5b;--okb:#e3f3ea;--warn:#a2611a;--warnb:#fcefdc;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:30px}h2{font-size:22px}h3{font-size:18px}
+button,input,select,textarea{font:inherit;color:inherit}
+.w{max-width:560px;margin:0 auto;padding:calc(16px + var(--safe-t)) 16px calc(110px + var(--safe-b))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 12px 30px -24px rgba(74,29,79,.55)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}
+.btn{border:0;border-radius:16px;min-height:52px;padding:12px 18px;font-weight:700;font-size:17px;background:var(--plum);color:#fff;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.wine{background:var(--wine)}.btn.soft{background:var(--soft);color:var(--plum)}.btn.ghost{background:none;color:var(--plum);min-height:44px}
+.btn.wh{background:#fff;color:var(--plum)}
+.btn svg{width:22px;height:22px;flex:none}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:42px;padding:8px 15px;font-weight:600;font-size:15px;cursor:pointer}
+.chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:11px;min-height:42px;font-weight:700;color:var(--mut);cursor:pointer}
+.seg button.on{background:#fff;color:var(--plum);box-shadow:0 2px 8px -4px rgba(74,29,79,.5)}
+label.l{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+.in{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;font-size:17px}
+textarea.in{min-height:96px;resize:vertical}
+.in:focus,.btn:focus-visible,.chip:focus-visible{outline:3px solid #d99ab5;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* topo */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.logo{width:46px;height:46px;border-radius:14px;flex:none}
+.top h1{font-size:24px}.top p{margin:0;font-size:14px;color:var(--mut)}
+/* hero */
+.hero{background:linear-gradient(150deg,var(--plum),#2a0f2d 62%,#170818);color:#fff;border:0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(192,65,111,.45),transparent 70%)}
+.hero .k{font-size:14px;color:#e9cfe2}.hero .big{font:700 30px/1.1 Fraunces,serif;margin:4px 0 2px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;background:var(--soft);color:var(--plum);white-space:nowrap}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.warn{background:var(--warnb);color:var(--warn)}
+/* agua */
+.water{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center}
+.ring{width:112px;height:112px;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:700 20px/1.1 Fraunces,serif}
+.ring b small{display:block;font:600 12px Figtree;color:var(--mut)}
+.qa{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.qa button{border:1.5px solid var(--line);background:#fff;border-radius:14px;min-height:46px;font-weight:700;color:var(--plum);cursor:pointer}
+.qa button:active{background:var(--soft)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--soft);border-radius:16px;padding:12px}.stat b{display:block;font:700 21px/1.15 Fraunces,serif;white-space:nowrap}.stat span{font-size:12.5px;color:var(--mut);font-weight:600}
+/* dose */
+.units{font:700 clamp(64px,22vw,96px)/1 Fraunces,serif;color:var(--wine);letter-spacing:-.03em}
+.units small{font-size:.38em;color:var(--plum);margin-left:4px}
+.syr{position:relative;height:170px;margin:4px -6px 0;touch-action:none}.syr svg{position:absolute;inset:0;width:100%;height:100%}
+.hint{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px}
+.hint.ok{background:var(--okb);color:var(--ok);font-weight:700}
+.list{display:flex;flex-direction:column}
+.li{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.li:first-child{border-top:0}.li.cur{font-weight:800;color:var(--wine)}
+.li .r{white-space:nowrap;text-align:right}
+/* diario */
+.day{position:relative;padding-left:22px}
+.day::before{content:"";position:absolute;left:6px;top:8px;bottom:-14px;width:2px;background:var(--line)}
+.day::after{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--wine);border:3px solid var(--bg)}
+.day h3{font-size:17px;margin-bottom:8px}
+.ev{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.ev:first-of-type{border-top:0;padding-top:0}
+.ev .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--plum)}
+.ev .ic svg{width:19px;height:19px}
+.ev p{margin:2px 0 0}
+.x{border:0;background:none;color:var(--mut);font-size:13px;cursor:pointer;min-height:32px;padding:4px 6px;margin-left:auto}
+.fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(88px + var(--safe-b));width:60px;height:60px;border-radius:20px;border:0;background:var(--wine);color:#fff;box-shadow:0 14px 26px -10px rgba(122,31,62,.8);display:grid;place-items:center;cursor:pointer;z-index:6}
+.fab svg{width:28px;height:28px}
+/* peso */
+.chart{position:relative;height:230px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+/* dicas */
+details.tip{border-top:1px solid var(--line);padding:4px 0}
+details.tip:first-child{border-top:0}
+details.tip summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;font-weight:700}
+details.tip summary::-webkit-details-marker{display:none}
+details.tip summary::after{content:"+";font-size:22px;color:var(--rose);font-weight:500}
+details.tip[open] summary::after{content:"–"}
+details.tip p{margin:0 0 12px;color:#3d2f38}
+.menu .li{cursor:pointer;font-weight:600}
+.menu .li svg{width:20px;height:20px;color:var(--mut)}
+/* ciclo */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .wd{font-size:12px;font-weight:700;color:var(--mut);padding:4px 0}
+.cal button{aspect-ratio:1;border:0;border-radius:12px;background:none;font-weight:700;font-size:15px;cursor:pointer;position:relative;color:var(--ink)}
+.cal button.m{background:var(--wine);color:#fff}
+.cal button.p{box-shadow:inset 0 0 0 2px #d77b9d;color:var(--wine)}
+.cal button.f{background:#e3f1ea;color:#2e6b4f}
+.cal button.o{background:#2e7d5b;color:#fff}
+.cal button.t::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;border-radius:50%;background:currentColor;transform:translateX(-50%)}
+.cal button.s::before{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#e0a43a}
+.cal button.x{opacity:.3}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--mut);margin-top:12px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:5px}
+#hCic svg{width:22px;height:22px;flex:none;color:var(--mut)}
+.alert{background:#fdf0e1;border-radius:18px;padding:14px 16px;font-size:15px;color:#6b4210}
+.alert b{color:#4d2e05}
+/* nav */
+nav.tab{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--safe-b));z-index:5}
+nav.tab .in2{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+nav.tab button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;padding:0;font-weight:700;color:var(--mut);min-height:54px;cursor:pointer;border-radius:12px}
+nav.tab button svg{width:24px;height:24px}
+nav.tab button.on{color:var(--wine)}
+/* sheet */
+.veil{position:fixed;inset:0;background:rgba(22,16,21,.45);z-index:20;opacity:0;transition:opacity .2s}
+.veil.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:26px 26px 0 0;max-height:92vh;overflow:auto;padding:10px 18px calc(22px + var(--safe-b));transform:translateY(100%);transition:transform .25s ease}
+.sheet.on{transform:none}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:#d9c7d2;margin:0 auto 14px}
+.sheet .in3{max-width:560px;margin:0 auto}
+.toast{position:fixed;left:50%;top:calc(14px + var(--safe-t));transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;transition:.25s;z-index:40;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{background:var(--plum);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 12px;border-radius:14px;margin-bottom:12px}
+.demo a{color:#ffd7e7}
+/* entrada */
+.gate{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:460px;margin:0 auto;padding:calc(28px + var(--safe-t)) 22px calc(28px + var(--safe-b))}
+.gate .logo{width:72px;height:72px;border-radius:22px;margin-bottom:18px}
+.gate h1{font-size:34px;margin-bottom:8px}
+.code{font:800 24px ui-monospace,Consolas,monospace;letter-spacing:2px;background:var(--soft);color:var(--plum);padding:16px;border-radius:16px;text-align:center}
+.err{background:#fbe3ea;color:#8f1d3f;border-radius:14px;padding:12px 14px;font-size:15px}
+.dots{display:flex;gap:6px;margin-bottom:18px}.dots i{height:6px;flex:1;border-radius:9px;background:var(--line)}.dots i.on{background:var(--wine)}
+.framed .w{padding-top:46px}
+.ios{background:var(--soft);border-radius:18px;padding:16px;margin-bottom:18px}
+@media(prefers-reduced-motion:reduce){.sheet,.veil,.toast{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a2360"/><stop offset=".6" stop-color="#7a1f3e"/><stop offset="1" stop-color="#2a0f2d"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <rect width="100" height="100" rx="26" fill="url(#lg)"/>
+      <g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="19" y="33" width="20" height="7" rx="2"/>
+        <path d="M22 40v4h14v-4"/>
+        <rect x="17" y="44" width="24" height="34" rx="6"/>
+        <path d="M17 62h24" opacity=".55"/>
+        <g transform="rotate(32 64 50)">
+          <path d="M56 15h16M64 15v11"/>
+          <rect x="58" y="26" width="12" height="34" rx="2.5"/>
+          <path d="M58 36h5M58 44h5M58 52h5" stroke-width="2.4"/>
+          <path d="M61.5 60h5v5h-5zM64 65v13"/>
+        </g>
+      </g>
+      <path d="M48 79c0 0-4.4 5.4-4.4 8.1a4.4 4.4 0 0 0 8.8 0c0-2.7-4.4-8.1-4.4-8.1z" fill="#f4a9c7"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-syr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4M20 4l-3 3M17 7l-9 9-3-3 9-9zM8 16l-3 3-2 2M11 10l2 2M9 12l1.5 1.5"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></g></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 9a5 5 0 0 1 8 0M12 9l1.5-2"/></g></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></g></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5s-3 3.4-3 5.4a3 3 0 0 0 6 0c0-2-3-5.4-3-5.4z"/></g></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="gate" class="gate" hidden></div>
+
+<div id="app" hidden>
+  <div class="w">
+    <div id="demoBar"></div>
+    <section id="v-inicio" class="stack"></section>
+    <section id="v-dose" class="stack" hidden></section>
+    <section id="v-diario" class="stack" hidden></section>
+    <section id="v-ciclo" class="stack" hidden></section>
+    <section id="v-peso" class="stack" hidden></section>
+    <section id="v-mais" class="stack" hidden></section>
+  </div>
+  <button class="fab" id="fab" aria-label="Anotar no diário" hidden><svg><use href="#i-plus"/></svg></button>
+  <nav class="tab"><div class="in2">
+    <button data-t="inicio" class="on"><svg><use href="#i-home"/></svg>Início</button>
+    <button data-t="dose"><svg><use href="#i-syr"/></svg>Dose</button>
+    <button data-t="diario"><svg><use href="#i-book"/></svg>Diário</button>
+    <button data-t="ciclo"><svg><use href="#i-flor"/></svg>Ciclo</button>
+    <button data-t="peso"><svg><use href="#i-scale"/></svg>Peso</button>
+    <button data-t="mais"><svg><use href="#i-more"/></svg>Mais</button>
+  </div></nav>
+</div>
+
+<div class="veil" id="veil" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="grab"></div><div class="in3" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ======= configuração ======= */
+const SUPA_URL='https://grspbnpazsrsqeiderls.supabase.co';
+const SUPA_KEY='sb_publishable_vbFU7vZsG1_YYv7aaiA4Kw_DUNVRYyb';
+const SUPORTE='5581994832686';
+const VENDAS='vendas.html';
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diffD=(a,b)=>Math.round((pd(a)-pd(b))/864e5);
+const fD=(s,o={day:'2-digit',month:'short'})=>pd(s).toLocaleDateString('pt-BR',o).replace('.','');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const n1=(v,d=1)=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:d});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const zap=t=>'https://wa.me/'+SUPORTE+'?text='+encodeURIComponent(t);
+
+const DOSES=[2.5,5,7.5,10,12.5,15];
+const SYRS=[30,50,100];
+const SITES=['Barriga, lado esquerdo','Barriga, lado direito','Coxa esquerda','Coxa direita','Braço esquerdo','Braço direito'];
+const DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MOODS=['Ótima','Bem','Normal','Cansada','Pra baixo'];
+const SYM=['Sem sintomas','Náusea','Enjoo ao ver comida','Azia','Arroto','Intestino preso','Diarreia','Dor de cabeça','Tontura','Cansaço','Pouca fome','Muita fome','Vontade de doce','Queda de cabelo','Roupa mais folgada'];
+const TIPS=[
+['Antes de aplicar','Lave bem as mãos. Passe álcool na tampinha do frasco e no local da pele e espere secar. Use sempre uma seringa nova e descarte a usada num pote rígido com tampa (garrafa de amaciante, por exemplo), nunca solta no lixo.'],
+['Como puxar a dose certinha','Puxe o êmbolo até a marca que o app mostrou, com o frasco de cabeça para baixo e a agulha dentro do líquido. Se entrar bolha de ar, dê batidinhas na seringa com a agulha para cima e empurre o ar para fora. Depois confira se o líquido ficou exatamente na marca.'],
+['Como guardar o frasco','Guarde na geladeira, entre 2 °C e 8 °C, na prateleira do meio ou de baixo. Nunca na porta (a temperatura varia muito cada vez que abre) e nunca no congelador: se congelar, o remédio perde o efeito e não deve ser usado. Mantenha dentro da caixinha, protegido da luz. Antes de aplicar, deixe uns minutinhos fora da geladeira para não arder. Em viagem, leve numa bolsa térmica com gelo reciclável, sem encostar direto no gelo, e nunca deixe no carro ou no sol. Anote a data de abertura no app: depois de aberto, o frasco tem prazo de uso, e a farmácia informa qual é.'],
+['Rodízio dos locais','Alterne barriga, coxas e braços a cada semana, sempre a uns 5 cm do umbigo e longe de manchas, cicatrizes ou roxos. O app já sugere o próximo local.'],
+['Náusea e enjoo','Coma em porções pequenas, devagar, e pare assim que sentir que está satisfeita. Evite frituras, comidas muito gordurosas e refrigerante nos 2 ou 3 dias depois da aplicação. Gengibre, chá de hortelã e comidas frias costumam ajudar.'],
+['Proteína em todas as refeições','Ovos, frango, peixe, carne magra, iogurte natural, queijos brancos e feijões ajudam a perder gordura sem perder músculo e deixam a pele mais firme. Comece o prato pela proteína.'],
+['Água: a meta do seu corpo','Com menos fome, a gente esquece de beber água. O app calcula a sua meta pelo seu peso. Beba aos golinhos o dia todo e marque cada copo no Início.'],
+['Intestino preso','Aumente aos poucos as fibras (frutas com casca, verduras, aveia, chia, linhaça) e beba sua meta de água. Caminhar também ajuda o intestino a funcionar.'],
+['Movimente o corpo','Caminhada e exercícios de força 2 ou 3 vezes por semana protegem os músculos, evitam a flacidez e dão disposição. Comece leve e aumente aos poucos.'],
+['Queda de cabelo','Pode acontecer quando se emagrece rápido. Capriche na proteína, no ferro e no zinco e converse com seu médico se notar muita queda.'],
+['Não se pese todo dia','O peso oscila com água, sal e intestino. Uma pesagem por semana, no mesmo dia e horário, em jejum, mostra a tendência real.'],
+['Fotos e medidas','Nem toda vitória aparece na balança. Anote a cintura no app e tire uma foto por mês com a mesma roupa e a mesma luz.'],
+['Menstruação e balança','Nos dias da menstruação e na TPM, o corpo retém líquido e incha, e a balança pode subir 1 a 2 kg sem você ter engordado nada. Por isso, evite se pesar nesses dias. Marque seu ciclo no app que ele avisa quando é melhor esperar.'],
+['Anticoncepcional em comprimido','A bula da tirzepatida informa que ela pode diminuir o efeito do anticoncepcional em comprimido, principalmente no começo do tratamento e a cada aumento de dose. Converse com seu médico sobre usar um método extra (como camisinha) nesses períodos.'],
+['Quando procurar ajuda','Dor forte na barriga que não passa (principalmente se for para as costas), vômitos que não param, sinais de desidratação ou de alergia: procure atendimento na hora ou ligue para o SAMU (192).']];
+
+/* ======= armazenamento ======= */
+const K={dados:'doseleve.dados',acesso:'doseleve.acesso',ap:'doseleve.aparelho'};
+const DEMO=/demo/.test(location.hash+location.search);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){if(DEMO)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function aparelho(){let a=null;try{a=localStorage.getItem(K.ap)}catch(e){}if(!a){a='ap-'+uid()+uid();try{localStorage.setItem(K.ap,a)}catch(e){}}return a}
+const novo=()=>({v:1,ok:false,perfil:{nome:'',altura:'',meta:'',dia:''},frasco:{mg:'',ml:'',conc:'',aberto:'',seringa:50},dose:2.5,aplic:[],notas:[],pesos:[],agua:{},ciclo:{usa:true,dur:28,menst:5,ultimo:'',dias:{}},at:0});
+let D=store.get(K.dados)||novo();
+let A=store.get(K.acesso);
+const migra=()=>{if(!D.ciclo)D.ciclo={usa:true,dur:28,menst:5,ultimo:'',dias:{}};if(!D.ciclo.dias)D.ciclo.dias={}};migra();
+
+function salvar(){D.at=Date.now();store.set(K.dados,D);agendaNuvem()}
+
+/* ======= servidor ======= */
+async function rpc(fn,args){const r=await fetch(SUPA_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error('rede '+r.status);return r.json()}
+let tNuvem=null;
+function agendaNuvem(){if(DEMO||!A)return;clearTimeout(tNuvem);tNuvem=setTimeout(enviaNuvem,1500)}
+async function enviaNuvem(){if(!A)return;try{const r=await rpc('dl_salvar',{p_email:A.email,p_codigo:A.codigo,p_aparelho:aparelho(),p_dados:D});if(r&&r.erro==='sem_acesso')sair('Sua conta foi aberta em outro celular. Entre de novo com seu e-mail e código.')}catch(e){}}
+async function puxaNuvem(){try{const r=await rpc('dl_carregar',{p_email:A.email,p_codigo:A.codigo,p_aparelho:aparelho()});
+  if(r&&r.ok&&r.dados&&(r.dados.at||0)>(D.at||0)){D=r.dados;migra();store.set(K.dados,D);return true}
+  if(r&&r.ok&&!r.dados&&D.ok)enviaNuvem()}catch(e){}return false}
+async function confere(){if(DEMO||!A)return;try{const r=await rpc('dl_verificar',{p_email:A.email,p_aparelho:aparelho()});
+  if(r&&!r.ok){if(r.erro==='outro_aparelho')sair('Sua conta foi aberta em outro celular. Para usar aqui, entre de novo com seu e-mail e código.');else if(r.erro==='bloqueada'||r.erro==='nao_encontrado')sair('Seu acesso foi encerrado. Se acha que é um engano, fale com o suporte.')}}catch(e){}}
+function sair(msg){A=null;store.del(K.acesso);store.del(K.dados);D=novo();telaEntrar(msg)}
+
+/* ======= cálculos ======= */
+const conc=()=>{const f=D.frasco;return +f.conc>0?+f.conc:(+f.mg>0&&+f.ml>0?f.mg/f.ml:0)};
+const exato=mg=>conc()>0?mg/conc()*100:NaN;
+const passo=s=>s===100?2:1;
+const marca=mg=>{const u=exato(mg);return isFinite(u)?Math.floor(u+1e-6):NaN};
+const meio=(m,s=D.frasco.seringa)=>s===100&&isFinite(m)&&m%2?`fica no meio, entre o tracinho ${m-1} e o ${m+1}`:'';
+const aplicOrd=()=>D.aplic.slice().sort((a,b)=>b.data.localeCompare(a.data));
+const pesosOrd=()=>D.pesos.slice().sort((a,b)=>a.data.localeCompare(b.data));
+const pesoAtual=()=>{const p=pesosOrd();return p.length?p[p.length-1].kg:null};
+function metaAgua(){const kg=pesoAtual();if(!kg)return 2000;return Math.min(3500,Math.max(2000,Math.round(kg*35/100)*100))}
+function diaN(data){const L=aplicOrd();if(!L.length)return null;const n=diffD(data,L[L.length-1].data)+1;return n>0?n:null}
+function proxima(){const L=aplicOrd();if(L.length)return addD(L[0].data,7);
+  if(D.perfil.dia!==''){const d=new Date();const k=(+D.perfil.dia-d.getDay()+7)%7;d.setDate(d.getDate()+k);return ymd(d)}return null}
+function proxLocal(){const L=aplicOrd();return L.length?SITES[(SITES.indexOf(L[0].local)+1)%SITES.length]:SITES[0]}
+function saud(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
+
+/* ======= ui básica ======= */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2300)}
+let sheetClose=null;
+function abreSheet(html,onBind){const s=$('#sheet'),v=$('#veil');$('#sheetIn').innerHTML=html;s.hidden=false;v.hidden=false;requestAnimationFrame(()=>{s.classList.add('on');v.classList.add('on')});if(onBind)onBind($('#sheetIn'))}
+function fechaSheet(){const s=$('#sheet'),v=$('#veil');s.classList.remove('on');v.classList.remove('on');setTimeout(()=>{s.hidden=true;v.hidden=true;$('#sheetIn').innerHTML=''},260)}
+$('#veil').addEventListener('click',fechaSheet);
+const logo=(c='logo')=>`<svg class="${c}" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg>`;
+const ic=n=>`<svg><use href="#i-${n}"/></svg>`;
+function chipsHTML(list,sel,attr,multi){return `<div class="chips">${list.map(x=>`<button type="button" class="chip${(multi?sel.includes(x):sel===x)?' on':''}" data-${attr}="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}
+function bindChips(root,attr,multi){root.querySelectorAll(`[data-${attr}]`).forEach(b=>b.addEventListener('click',()=>{if(!multi)root.querySelectorAll(`[data-${attr}]`).forEach(c=>c!==b&&c.classList.remove('on'));b.classList.toggle('on')}))}
+const lidos=(root,attr)=>[...root.querySelectorAll(`[data-${attr}].on`)].map(b=>b.dataset[attr]);
+
+/* ======= entrada ======= */
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let pularIOS=false;
+function telaEntrar(msg,etapa='email',email=''){
+  $('#app').hidden=true;const g=$('#gate');g.hidden=false;
+  const iosBox=isIOS&&!standalone&&!pularIOS?`<div class="ios"><h3 style="margin-bottom:6px">Antes de entrar, instale no iPhone</h3><p class="sm" style="margin:0 0 10px">No Safari, toque em <b>Compartilhar</b> (o quadrado com a setinha para cima), depois em <b>Adicionar à Tela de Início</b>. Abra o Dose Leve pelo ícone novo e entre por lá.</p><button class="btn ghost" id="pIOS" style="min-height:36px;padding:0;justify-content:flex-start">Já instalei, ou quero entrar pelo Safari</button></div>`:'';
+  const err=msg?`<div class="err">${msg}</div>`:'';
+  let corpo='';
+  if(etapa==='email')corpo=`<form class="stack" id="fE"><div><label class="l" for="em">E-mail da compra</label><input class="in" id="em" type="email" autocomplete="email" inputmode="email" required value="${esc(email)}" placeholder="seuemail@exemplo.com"></div>${err}<button class="btn" type="submit">Entrar</button></form>
+    <p class="sm mut" style="margin-top:18px">Ainda não tem o Dose Leve? <a href="${VENDAS}" style="color:var(--wine);font-weight:700">Conheça aqui</a>. Quer só olhar? <a href="#demo" id="vDemo" style="color:var(--wine);font-weight:700">Ver demonstração</a>.</p>`;
+  if(etapa==='codigo')corpo=`<form class="stack" id="fC"><p style="margin:0">Este e-mail já foi ativado em outro aparelho. Digite o seu <b>código de acesso</b> para entrar aqui. O outro aparelho será desconectado.</p>
+    <div><label class="l" for="cod">Código de acesso</label><input class="in" id="cod" autocomplete="one-time-code" autocapitalize="characters" placeholder="LEVE-XXXX-XXXX" required></div>${err}<button class="btn" type="submit">Entrar</button>
+    <button class="btn soft" type="button" id="perdi">Perdi meu código</button><button class="btn ghost" type="button" id="volta">Usar outro e-mail</button></form>`;
+  if(etapa==='pedido')corpo=`<form class="stack" id="fP"><p style="margin:0">Sem problema! Digite o <b>número do pedido</b> que a Kiwify mandou para o seu e-mail quando você comprou (procure por "Kiwify" na sua caixa de entrada).</p>
+    <div><label class="l" for="ped">Número do pedido</label><input class="in" id="ped" autocapitalize="characters" required placeholder="Ex.: A1B2C3D"></div>${err}<button class="btn" type="submit">Recuperar meu acesso</button>
+    <a class="btn ghost" href="${zap('Oi! Comprei o Dose Leve e não consigo entrar. Meu e-mail é '+email)}" target="_blank" rel="noopener">Não achei o pedido, falar com o suporte</a></form>`;
+  g.innerHTML=`${logo()}<h1>Entrar no Dose Leve</h1><p class="mut" style="margin:0 0 22px">Use o mesmo e-mail que você usou na compra. Na primeira vez, é só o e-mail.</p>${iosBox}${corpo}`;
+  const pi=$('#pIOS');if(pi)pi.onclick=()=>{pularIOS=true;telaEntrar(msg,etapa,email)};
+  const vd=$('#vDemo');if(vd)vd.onclick=e=>{e.preventDefault();location.hash='demo';location.reload()};
+  const fe=$('#fE');if(fe)fe.onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim().toLowerCase();await tentar(em,'',fe)};
+  const fc=$('#fC');if(fc){fc.onsubmit=async e=>{e.preventDefault();await tentar(email,$('#cod').value,fc)};$('#perdi').onclick=()=>telaEntrar('','pedido',email);$('#volta').onclick=()=>telaEntrar('','email','')}
+  const fp=$('#fP');if(fp)fp.onsubmit=async e=>{e.preventDefault();const b=fp.querySelector('button[type=submit]');b.disabled=true;b.textContent='Conferindo…';
+    try{const r=await rpc('dl_recuperar',{p_email:email,p_pedido:$('#ped').value,p_aparelho:aparelho()});if(r.ok)return entrouCom(email,r);telaEntrar(erroTxt(r.erro),'pedido',email)}catch(x){telaEntrar('Sem conexão com a internet. Confira e tente de novo.','pedido',email)}};
+}
+function erroTxt(e){return({nao_encontrado:'Não encontramos uma compra com este e-mail. Confira se é o mesmo e-mail da compra. Comprou agora no Pix ou boleto? Espere uns minutinhos até o pagamento ser aprovado e tente de novo.',
+  bloqueada:'Este acesso está bloqueado (pedido reembolsado ou cancelado). Se for um engano, fale com o suporte.',codigo_errado:'Código não confere. Confira as letras e os números, ou toque em "Perdi meu código".',
+  pedido_errado:'Esse número de pedido não confere com este e-mail. Confira no e-mail da Kiwify.',limite_trocas:'Este acesso já trocou de aparelho muitas vezes neste mês. Fale com o suporte que a gente libera para você.',dados:'Digite um e-mail válido.'})[e]||'Não deu certo agora. Tente de novo em instantes.'}
+async function tentar(email,codigo,form){if(!/^\S+@\S+\.\S+$/.test(email))return telaEntrar(erroTxt('dados'),'email',email);
+  const b=form.querySelector('button[type=submit]');b.disabled=true;b.textContent='Entrando…';
+  try{const r=await rpc('dl_ativar',{p_email:email,p_codigo:codigo,p_aparelho:aparelho()});
+    if(r.ok)return entrouCom(email,r);
+    if(r.erro==='precisa_codigo')return telaEntrar('','codigo',email);
+    telaEntrar(erroTxt(r.erro),r.erro==='codigo_errado'?'codigo':'email',email)}
+  catch(x){telaEntrar('Sem conexão com a internet. Confira e tente de novo.',codigo?'codigo':'email',email)}}
+async function entrouCom(email,r){A={email,codigo:r.codigo,nome:r.nome||''};store.set(K.acesso,A);
+  if(!D.perfil.nome&&r.nome)D.perfil.nome=String(r.nome).split(' ')[0];
+  await puxaNuvem();
+  if(r.primeira||r.mostrar){const g=$('#gate');g.innerHTML=`${logo()}<h1>Pronto, você entrou!</h1><p class="mut" style="margin:0 0 18px">Este é o seu <b>código de acesso</b>. Tire um print ou anote. Você só vai precisar dele se trocar de celular.</p>
+    <div class="code">${esc(r.codigo)}</div><div class="stack" style="margin-top:16px"><button class="btn soft" id="cp">Copiar código</button><button class="btn" id="go">Já guardei, continuar</button></div>
+    <p class="xs mut" style="margin-top:14px">Seu acesso é pessoal: funciona em um celular por vez. O código também fica guardado em Mais › Minha conta.</p>`;
+    $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(r.codigo);toast('Código copiado')}catch(e){toast('Segure o código para copiar')}};
+    $('#go').onclick=iniciar;return}
+  iniciar()}
+
+/* ======= primeiros passos ======= */
+function onboarding(passo=0){
+  $('#app').hidden=true;const g=$('#gate');g.hidden=false;
+  const P=D.perfil,F=D.frasco,total=5;
+  const dots=`<div class="dots">${Array.from({length:total},(_,i)=>`<i class="${i<=passo?'on':''}"></i>`).join('')}</div>`;
+  const tel=[
+    ()=>`<h1>Oi! Como você gosta de ser chamada?</h1><p class="mut">Vou cuidar do seu tratamento com você, semana a semana.</p><input class="in" id="o1" value="${esc(P.nome)}" placeholder="Seu nome" autocomplete="given-name">`,
+    ()=>`<h1>Seu ponto de partida</h1><p class="mut">Com isso eu calculo seu IMC e quanto de água você precisa por dia.</p><div class="two"><div><label class="l" for="o2">Peso hoje (kg)</label><input class="in" id="o2" type="number" inputmode="decimal" step="0.1" value="${esc(pesoAtual()||'')}"></div><div><label class="l" for="o3">Altura (cm)</label><input class="in" id="o3" type="number" inputmode="numeric" value="${esc(P.altura)}"></div></div><div><label class="l" for="o4">Peso que você quer chegar (kg)</label><input class="in" id="o4" type="number" inputmode="decimal" step="0.1" value="${esc(P.meta)}"></div>`,
+    ()=>`<h1>Sua dose atual</h1><p class="mut">Qual dose o médico passou para esta fase?</p>${chipsHTML(DOSES.map(d=>n1(d,2)+' mg'),n1(D.dose,2)+' mg','od')}<label class="l" style="margin-top:14px" for="o5">Ou outra dose (mg)</label><input class="in" id="o5" type="number" inputmode="decimal" step="0.25" placeholder="Ex.: 3,75">`,
+    ()=>`<h1>Seu frasco</h1><p class="mut">Está no rótulo ou na receita da farmácia. Se souber a concentração direto, use só o último campo.</p><div class="two"><div><label class="l" for="o6">Total do frasco (mg)</label><input class="in" id="o6" type="number" inputmode="decimal" step="0.5" value="${esc(F.mg)}"></div><div><label class="l" for="o7">Quantos mL</label><input class="in" id="o7" type="number" inputmode="decimal" step="0.1" value="${esc(F.ml)}"></div></div><div><label class="l" for="o8">Concentração (mg por mL)</label><input class="in" id="o8" type="number" inputmode="decimal" step="0.1" value="${esc(F.conc)}"></div><div><label class="l">Seringa que você usa</label><div class="seg" id="oS">${SYRS.map(s=>`<button type="button" data-s="${s}" class="${F.seringa===s?'on':''}">${s} unidades</button>`).join('')}</div></div>`,
+    ()=>`<h1>Qual o dia da sua aplicação?</h1><p class="mut">Eu aviso no Início quando chegar o dia.</p>${chipsHTML(DIAS,P.dia===''?'':DIAS[P.dia],'odia')}`];
+  g.innerHTML=`${logo()}${dots}<div class="stack">${tel[passo]()}<p class="err" id="oe" hidden></p><button class="btn" id="oN">${passo<total-1?'Próximo':'Começar'}</button>${passo?'<button class="btn ghost" id="oB">Voltar</button>':''}</div>`;
+  if(passo===2)bindChips(g,'od');if(passo===4)bindChips(g,'odia');
+  if(passo===3){g.querySelectorAll('#oS button').forEach(b=>b.onclick=()=>{g.querySelectorAll('#oS button').forEach(c=>c.classList.toggle('on',c===b))});
+    const calc=()=>{const m=parseFloat($('#o6').value),l=parseFloat($('#o7').value);if(m>0&&l>0)$('#o8').value=+(m/l).toFixed(2)};$('#o6').oninput=calc;$('#o7').oninput=calc}
+  const erro=t=>{$('#oe').textContent=t;$('#oe').hidden=false};
+  if($('#oB'))$('#oB').onclick=()=>onboarding(passo-1);
+  $('#oN').onclick=()=>{
+    if(passo===0){const v=$('#o1').value.trim();if(!v)return erro('Escreva seu nome.');P.nome=v}
+    if(passo===1){const kg=parseFloat($('#o2').value),h=parseFloat($('#o3').value);if(!(kg>30))return erro('Escreva seu peso de hoje.');if(!(h>100))return erro('Escreva sua altura em centímetros (ex.: 165).');
+      P.altura=h;P.meta=parseFloat($('#o4').value)||'';const hj=D.pesos.find(p=>p.data===today());if(hj)hj.kg=kg;else D.pesos.push({id:uid(),data:today(),kg})}
+    if(passo===2){const o=parseFloat($('#o5').value);const s=lidos(g,'od')[0];if(o>0)D.dose=o;else if(s)D.dose=parseFloat(s.replace(',','.'));else return erro('Escolha a sua dose.')}
+    if(passo===3){const c=parseFloat($('#o8').value);if(!(c>0))return erro('Preencha o frasco ou a concentração para eu calcular a seringa.');F.mg=parseFloat($('#o6').value)||'';F.ml=parseFloat($('#o7').value)||'';F.conc=c;F.seringa=+(g.querySelector('#oS .on')||{dataset:{s:50}}).dataset.s}
+    if(passo===4){const s=lidos(g,'odia')[0];if(!s)return erro('Escolha o dia.');P.dia=DIAS.indexOf(s);D.ok=true;salvar();return iniciar()}
+    salvar();onboarding(passo+1)};
+}
+
+/* ======= telas ======= */
+let aba='inicio';
+function iniciar(){if(!D.ok)return onboarding(0);$('#gate').hidden=true;$('#app').hidden=false;
+  $('#demoBar').innerHTML=DEMO&&window.self===window.top?`<div class="demo">Demonstração: explore à vontade, nada fica salvo. <a href="${VENDAS}">Quero o meu</a></div>`:'';
+  render()}
+function render(){({inicio:rInicio,dose:rDose,diario:rDiario,ciclo:rCiclo,peso:rPeso,mais:rMais})[aba]();
+  document.querySelectorAll('section[id^=v-]').forEach(s=>s.hidden=s.id!=='v-'+aba);
+  document.querySelectorAll('nav.tab button').forEach(b=>b.classList.toggle('on',b.dataset.t===aba));
+  $('#fab').hidden=aba!=='diario'}
+document.querySelectorAll('nav.tab button').forEach(b=>b.addEventListener('click',()=>{aba=b.dataset.t;render();scrollTo(0,0)}));
+$('#fab').addEventListener('click',()=>aba==='peso'?sheetPeso():sheetNota());
+
+function topo(t,s){return `<div class="top">${logo()}<div><h1>${t}</h1>${s?`<p>${s}</p>`:''}</div></div>`}
+
+function rInicio(){
+  const nx=proxima(),hj=today(),L=aplicOrd(),last=L[0];
+  const df=nx?diffD(nx,hj):null;
+  const quando=nx==null?'Defina o dia da aplicação':df===0?'Hoje é dia de aplicar':df===1?'Amanhã':df>1?cap(fD(nx,{weekday:'long'})):'Dose atrasada';
+  const sub=nx==null?'':df===0?'Sua dose da semana é hoje':df>1?`Faltam ${df} dias · ${fD(nx)}`:df===1?fD(nx,{weekday:'long',day:'2-digit',month:'short'}):`Era para ${fD(nx)}. Registre quando aplicar.`;
+  const u=marca(D.dose);const fezHoje=last&&last.data===hj;
+  const sem=last?L.filter(a=>a.mg===D.dose).length:0;
+  const ag=D.agua[hj]||0,meta=metaAgua(),pc=Math.min(1,ag/meta),C=2*Math.PI*46;
+  const P=pesosOrd(),ini=P[0],at=P[P.length-1];const perdeu=ini&&at?ini.kg-at.kg:0;
+  const nota=D.notas.find(n=>n.data===hj);
+  const dica=TIPS[(pd(hj).getDate())%TIPS.length];
+  $('#v-inicio').innerHTML=`${topo(`${saud()}, ${esc(D.perfil.nome||'linda')}`,fD(hj,{weekday:'long',day:'numeric',month:'long'}))}
+  <div class="card hero"><div class="k">${fezHoje?'Dose de hoje registrada':'Próxima dose'}</div><div class="big">${fezHoje?'Feito! Até semana que vem':esc(quando)}</div><div class="k">${fezHoje?'Próxima: '+fD(addD(hj,7),{weekday:'long',day:'2-digit',month:'short'}):esc(sub)}</div>
+    <div class="pills"><span class="pill">${n1(D.dose,2)} mg</span><span class="pill">Puxe até o ${isFinite(u)?u:'–'}</span><span class="pill">Seringa de ${D.frasco.seringa}</span>${sem?`<span class="pill">${sem}ª semana nesta dose</span>`:''}</div>
+    <div class="two"><button class="btn wh" id="hAp">${fezHoje?'Ver diário':'Registrar aplicação'}</button><button class="btn" style="background:rgba(255,255,255,.14)" id="hVer">Ver na seringa</button></div></div>
+  <div class="card"><div class="row between" style="margin-bottom:12px"><h3>Água de hoje</h3><span class="tag ${pc>=1?'ok':''}">${pc>=1?'Meta batida!':'Meta '+n1(meta/1000)+' L'}</span></div>
+    <div class="water"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#f1e4ec" stroke-width="8"/><circle cx="50" cy="50" r="46" fill="none" stroke="url(#lg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}" style="transition:stroke-dashoffset .5s"/></svg><b>${ag>=1000?n1(ag/1000,2)+' L':ag+' ml'}<small>de ${n1(meta/1000)} L</small></b></div>
+    <div><div class="qa">${[150,200,300,500].map(v=>`<button data-ag="${v}">+ ${v} ml</button>`).join('')}</div><div class="row between" style="margin-top:8px"><button class="x" id="agO" style="margin:0">Outro valor</button>${ag?'<button class="x" id="agU" style="margin:0">Desfazer</button>':''}</div></div></div>
+    <p class="xs mut" style="margin:10px 0 0">Meta calculada pelo seu peso: 35 ml por quilo.</p></div>
+  <div class="card"><h3 style="margin-bottom:10px">Como você está hoje?</h3>${nota?`<p style="margin:0 0 10px"><span class="tag">${esc(nota.humor||'Anotado')}</span> ${esc((nota.sint||[]).slice(0,3).join(', '))}</p><button class="btn soft" id="hN">Ver ou completar o diário</button>`:`${chipsHTML(MOODS,'','hm')}<p class="xs mut" style="margin:10px 0 0">Toque para abrir o diário de hoje.</p>`}</div>
+  ${(()=>{const st=statusCiclo();return st?`<div class="card" id="hCic" style="cursor:pointer"><div class="row between"><div><span class="tag">Meu ciclo</span><h3 style="margin:8px 0 4px">${esc(st.t)}</h3><p class="sm mut" style="margin:0">${esc(st.s)}</p></div>${ic('chev')}</div></div>`:''})()}
+  <div class="stats"><div class="stat"><b>${at?n1(at.kg)+' kg':'–'}</b><span>Peso atual</span></div><div class="stat"><b>${perdeu>0?'−'+n1(perdeu)+' kg':'0 kg'}</b><span>Já perdeu</span></div><div class="stat"><b>${diaN(hj)?'Dia '+diaN(hj):'–'}</b><span>Do tratamento</span></div></div>
+  <div class="card"><span class="tag" style="margin-bottom:8px">Dica do dia</span><h3 style="margin:8px 0 6px">${dica[0]}</h3><p class="sm" style="margin:0;color:#3d2f38">${dica[1].length>170?dica[1].slice(0,dica[1].lastIndexOf(' ',170))+'…':dica[1]}</p>${dica[1].length>170?'<button class="btn ghost" id="hDica" style="justify-content:flex-start;padding:0">Ler a dica inteira</button>':''}</div>`;
+  $('#hAp').onclick=()=>fezHoje?(aba='diario',render()):sheetAplic();
+  const hc=$('#hCic');if(hc)hc.onclick=()=>{aba='ciclo';render();scrollTo(0,0)};
+  $('#hVer').onclick=()=>{aba='dose';render();scrollTo(0,0)};
+  document.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>addAgua(+b.dataset.ag));
+  const o=$('#agO');if(o)o.onclick=()=>abreSheet(`<h2 style="margin-bottom:12px">Quanto de água?</h2><label class="l" for="agv">Mililitros (ml)</label><input class="in" id="agv" type="number" inputmode="numeric" placeholder="Ex.: 250"><div class="stack" style="margin-top:14px"><button class="btn" id="agok">Adicionar</button></div>`,r=>{r.querySelector('#agok').onclick=()=>{const v=parseInt(r.querySelector('#agv').value);if(v>0){addAgua(v);fechaSheet()}}});
+  const un=$('#agU');if(un)un.onclick=()=>{const h=D.aguaH||[];const v=h.pop()||0;D.agua[hj]=Math.max(0,(D.agua[hj]||0)-v);D.aguaH=h;salvar();rInicio()};
+  document.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>sheetNota(null,b.dataset.hm));
+  const hn=$('#hN');if(hn)hn.onclick=()=>sheetNota(nota);
+  const hd=$('#hDica');if(hd)hd.onclick=()=>abreSheet(`<h2 style="margin-bottom:10px">${dica[0]}</h2><p>${dica[1]}</p><button class="btn soft" onclick="">Fechar</button>`,r=>r.querySelector('button').onclick=fechaSheet);
+}
+function addAgua(v){const hj=today();const antes=D.agua[hj]||0;D.agua[hj]=antes+v;D.aguaH=(D.aguaH||[]).concat(v).slice(-20);
+  for(const k of Object.keys(D.agua))if(diffD(hj,k)>120)delete D.agua[k];
+  salvar();rInicio();const m=metaAgua();if(antes<m&&D.agua[hj]>=m)toast('Meta de água batida! 💧');else toast('+ '+v+' ml')}
+
+/* ----- dose ----- */
+let treino=false,treinoV=0;
+function rDose(){
+  const s=D.frasco.seringa,u=marca(D.dose),c=conc();
+  $('#v-dose').innerHTML=`${topo('Quanto puxar','Sua dose na seringa, sem dúvida')}
+  <div class="card"><div class="row between wrap" style="align-items:flex-end"><div><div class="sm mut">Puxe até o tracinho</div><div class="units">${isFinite(u)?u:'–'}<small>unidades</small></div></div><span class="tag">${n1(D.dose,2)} mg · seringa de ${s}</span></div>
+    ${meio(u,s)?`<div class="hint" style="margin-top:8px"><b>Na seringa de 100:</b> ${meio(u,s)}.</div>`:''}
+    <div class="syr" id="syr"><svg aria-label="Seringa marcada na dose"></svg></div>
+    <div class="hint" id="syrHint">${c?treino?'Arraste o êmbolo (a parte escura) até a marca rosa.':'A marca rosa mostra até onde puxar. Toque em "Treinar" para praticar puxando.':'Cadastre seu frasco em Mais › Meu frasco para eu calcular.'}</div>
+    <div class="two" style="margin-top:12px"><button class="btn ${treino?'':'soft'}" id="tr">${treino?'Ver a marca certa':'Treinar puxando'}</button><button class="btn soft" id="fr">Meu frasco</button></div></div>
+  <div class="card stack"><div><label class="l">Dose desta fase</label>${chipsHTML(DOSES.map(d=>n1(d,2)+' mg'),n1(D.dose,2)+' mg','dd')}</div>
+    <div><label class="l">Seringa</label><div class="seg" id="sg">${SYRS.map(x=>`<button data-s="${x}" class="${x===s?'on':''}">${x} unidades</button>`).join('')}</div></div>
+    <p class="xs mut" style="margin:0">${s===100?'Na seringa de 100, cada tracinho vale 2 unidades.':'Na seringa de '+s+', cada tracinho vale 1 unidade.'} O número de unidades é o mesmo em qualquer seringa: muda só o tamanho dos tracinhos.</p></div>
+  ${c?`<div class="card"><h3 style="margin-bottom:6px">Todas as doses com o seu frasco</h3><div class="list">${DOSES.map(d=>{const m=marca(d);return `<div class="li${d===D.dose?' cur':''}"><span>${n1(d,2)} mg</span><span class="r">${isFinite(m)&&m<=s?'puxe até o '+m+(meio(m,s)?' (no meio do '+(m-1)+' e '+(m+1)+')':''):'não cabe nesta seringa'}</span></div>`}).join('')}</div></div>`:''}`;
+  document.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{D.dose=parseFloat(b.dataset.dd.replace(',','.'));treinoV=0;salvar();rDose()});
+  document.querySelectorAll('#sg button').forEach(b=>b.onclick=()=>{D.frasco.seringa=+b.dataset.s;treinoV=0;salvar();rDose()});
+  $('#tr').onclick=()=>{treino=!treino;treinoV=0;rDose()};$('#fr').onclick=sheetFrasco;
+  desenhaSeringa();ligaArraste();
+}
+function desenhaSeringa(){
+  const box=$('#syr');if(!box)return;const svg=box.querySelector('svg');const W=box.clientWidth||340,H=box.clientHeight||170;
+  const cap=D.frasco.seringa,alvo=marca(D.dose),val=treino?treinoV:(isFinite(alvo)?Math.min(alvo,cap):0),small=W<420;
+  const x0=small?30:44,x1=W-(small?58:78),by=H*.3,bh=H*.32,X=v=>x0+(x1-x0)*v/cap;box._g={x0,x1,cap};
+  const xs=X(val),minor=passo(cap),lab=cap===100?20:cap===50?10:5;
+  let t='';for(let v=0;v<=cap+1e-9;v+=minor){const L=v%lab===0,m=v%(cap===100?10:5)===0,x=X(v);
+    t+=`<line x1="${x}" x2="${x}" y1="${by}" y2="${by+(L?bh*.5:m?bh*.36:bh*.2)}" stroke="#4a1d4f" stroke-width="${L?1.6:1}" opacity=".8"/>`;
+    if(L)t+=`<text x="${x}" y="${by-7}" text-anchor="middle" font-size="${small?11:12.5}" font-weight="600" fill="#4a1d4f">${v}</text>`}
+  const thumb=x1+10+(W-x1-24)*(val/cap);
+  const ok=treino&&isFinite(alvo)&&treinoV===alvo;
+  svg.innerHTML=`<defs><linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#e9d9e3" stop-opacity=".6"/></linearGradient><linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4618c"/><stop offset="1" stop-color="#7a1f3e"/></linearGradient></defs>
+  <line x1="2" x2="${x0-12}" y1="${by+bh/2}" y2="${by+bh/2}" stroke="#9c8a95" stroke-width="2"/>
+  <rect x="${x0-14}" y="${by+bh*.3}" width="14" height="${bh*.4}" rx="3" fill="#f2c9d9"/>
+  ${val>0?`<rect x="${x0}" y="${by+3}" width="${xs-x0}" height="${bh-6}" fill="url(#lq)"/>`:''}
+  <rect x="${xs}" y="${by+bh*.42}" width="${Math.max(0,thumb-xs)}" height="${bh*.16}" fill="#9c8a95"/>
+  <rect x="${xs}" y="${by+2}" width="11" height="${bh-4}" rx="3" fill="#161015"/>
+  <rect x="${x0}" y="${by}" width="${x1-x0}" height="${bh}" rx="9" fill="url(#gv)" stroke="#4a1d4f" stroke-width="1.6"/>
+  <rect x="${x1}" y="${by-bh*.22}" width="6" height="${bh*1.44}" rx="2" fill="#4a1d4f"/>
+  <rect id="thumb" x="${thumb-5}" y="${by-bh*.32}" width="12" height="${bh*1.64}" rx="4" fill="#161015"/>
+  ${t}
+  ${isFinite(alvo)&&alvo<=cap?`<path d="M${X(alvo)} ${by+bh+5} l-8 12 h16z" fill="#c0416f"/><text x="${Math.min(Math.max(X(alvo),x0+46),x1-40)}" y="${by+bh+36}" text-anchor="middle" font-weight="700" font-size="${small?14:15}" fill="#161015">${treino?(ok?'Isso! Marca certa':'Puxe até o '+alvo+' · agora: '+treinoV):'Puxe até o '+alvo}</text>`:isFinite(alvo)?`<text x="${(x0+x1)/2}" y="${by+bh+34}" text-anchor="middle" font-weight="700" font-size="14" fill="#8f1d3f">Não cabe nesta seringa: use a de 100</text>`:''}`;
+  const h=$('#syrHint');if(h&&treino){h.classList.toggle('ok',ok);h.textContent=ok?'Perfeito! É exatamente aqui que o líquido deve ficar.':'Arraste o êmbolo (a parte escura) até a marca rosa.'}
+}
+function ligaArraste(){const box=$('#syr');if(!box||!treino)return;let on=false;
+  const mv=e=>{const g=box._g,r=box.getBoundingClientRect();let v=(e.clientX-r.left-g.x0)/(g.x1-g.x0)*g.cap;v=Math.max(0,Math.min(g.cap,v));const nv=Math.round(v);
+    if(nv!==treinoV){treinoV=nv;desenhaSeringa();if(nv===marca(D.dose)&&navigator.vibrate)navigator.vibrate(30)}};
+  box.onpointerdown=e=>{on=true;box.setPointerCapture(e.pointerId);mv(e)};box.onpointermove=e=>{if(on)mv(e)};box.onpointerup=box.onpointercancel=()=>{on=false}}
+new ResizeObserver(()=>{desenhaSeringa();desenhaPeso()}).observe(document.body);
+
+/* ----- diário ----- */
+function rDiario(){
+  const dias=new Set([...Object.keys(D.ciclo.dias),...D.aplic.map(a=>a.data),...D.notas.map(n=>n.data),...D.pesos.map(p=>p.data)]);
+  const ord=[...dias].sort().reverse();
+  $('#v-diario').innerHTML=`${topo('Meu diário','Seu tratamento, dia a dia')}
+  <div class="two"><button class="btn" id="dN">${ic('note')} Anotar hoje</button><button class="btn wine" id="dA">${ic('syr')} Aplicação</button></div>
+  ${ord.length?ord.map(d=>{const n=diaN(d);const ap=D.aplic.filter(a=>a.data===d),no=D.notas.filter(x=>x.data===d),pe=D.pesos.filter(p=>p.data===d),ag=D.agua[d];
+    return `<div class="day"><h3>${n?'Dia '+n+' · ':''}${fD(d,{weekday:'short',day:'2-digit',month:'short'})}</h3><div class="card" style="padding:14px">
+    ${ap.map(a=>`<div class="ev"><span class="ic">${ic('syr')}</span><div><b>Aplicou ${n1(a.mg,2)} mg</b>${a.u!=null?' · '+a.u+' unidades':''}<p class="sm mut">${esc(a.local)}</p></div><button class="x" data-del="aplic:${esc(a.id)}">Apagar</button></div>`).join('')}
+    ${no.map(x=>`<div class="ev"><span class="ic">${ic('note')}</span><div>${x.humor?`<span class="tag">${esc(x.humor)}</span> `:''}${(x.sint||[]).length?`<span class="sm">${esc(x.sint.join(', '))}</span>`:''}${x.texto?`<p style="white-space:pre-wrap">${esc(x.texto)}</p>`:''}</div><button class="x" data-ed="${esc(x.id)}">Editar</button></div>`).join('')}
+    ${pe.map(p=>`<div class="ev"><span class="ic">${ic('scale')}</span><div><b>${n1(p.kg)} kg</b>${p.cintura?' · cintura '+n1(p.cintura)+' cm':''}</div></div>`).join('')}
+    ${(()=>{const c=D.ciclo.dias[d];return c?`<div class="ev"><span class="ic">${ic('flor')}</span><div>${c.fluxo?`<b>Menstruação · fluxo ${esc(c.fluxo.toLowerCase())}</b>`:'<b>Ciclo</b>'}${(c.sint||[]).length?`<p class="sm mut">${esc(c.sint.join(', '))}</p>`:''}${c.obs?`<p class="sm">${esc(c.obs)}</p>`:''}</div></div>`:''})()}
+    ${ag?`<div class="ev"><span class="ic">${ic('drop')}</span><div>${ag>=1000?n1(ag/1000,2)+' L':ag+' ml'} de água</div></div>`:''}</div></div>`}).join(''):'<div class="card"><p class="mut" style="margin:0">Seu diário começa aqui. Anote como foi o dia: o que sentiu, o que comeu, as pequenas vitórias. Lá na frente, é lindo olhar para trás.</p></div>'}`;
+  $('#dN').onclick=()=>sheetNota(D.notas.find(n=>n.data===today()));$('#dA').onclick=sheetAplic;
+  document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>sheetNota(D.notas.find(n=>n.id===b.dataset.ed)));
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[k,id]=b.dataset.del.split(':');confirma('Apagar este registro?',()=>{D[k]=D[k].filter(i=>i.id!==id);salvar();render();toast('Apagado')})});
+}
+function confirma(txt,fn){abreSheet(`<h2 style="margin-bottom:16px">${txt}</h2><div class="stack"><button class="btn wine" id="cy">Sim, apagar</button><button class="btn soft" id="cn">Cancelar</button></div>`,r=>{r.querySelector('#cy').onclick=()=>{fechaSheet();fn()};r.querySelector('#cn').onclick=fechaSheet})}
+function sheetNota(n,humor){const novoN=!n;n=n||{id:uid(),data:today(),humor:humor||'',sint:[],texto:''};
+  const dn=diaN(n.data);
+  abreSheet(`<h2 style="margin-bottom:4px">${dn?'Dia '+dn+' do tratamento':'Como foi o seu dia?'}</h2><p class="sm mut" style="margin:0 0 14px">${fD(n.data,{weekday:'long',day:'numeric',month:'long'})}</p>
+  <div class="stack"><div><label class="l">Humor</label>${chipsHTML(MOODS,n.humor,'nm')}</div><div><label class="l">Sintomas e sensações</label>${chipsHTML(SYM,n.sint,'ns',true)}</div>
+  <div><label class="l" for="nt">O que você quer lembrar deste dia?</label><textarea class="in" id="nt" placeholder="Ex.: comi menos no almoço, a calça já está mais folgada, senti enjoo à tarde…">${esc(n.texto)}</textarea></div>
+  <button class="btn" id="ns">Salvar no diário</button>${novoN?'':'<button class="btn ghost" id="nd">Apagar esta anotação</button>'}</div>`,r=>{
+    bindChips(r,'nm');bindChips(r,'ns',true);
+    r.querySelector('#ns').onclick=()=>{n.humor=lidos(r,'nm')[0]||'';n.sint=lidos(r,'ns');n.texto=r.querySelector('#nt').value.trim();
+      if(!n.humor&&!n.sint.length&&!n.texto)return toast('Marque algo ou escreva uma frase');
+      if(novoN)D.notas.push(n);salvar();fechaSheet();render();toast('Salvo no diário')};
+    const d=r.querySelector('#nd');if(d)d.onclick=()=>{D.notas=D.notas.filter(x=>x.id!==n.id);salvar();fechaSheet();render();toast('Apagado')}})}
+function sheetAplic(){const loc=proxLocal(),L=aplicOrd();
+  abreSheet(`<h2 style="margin-bottom:14px">Registrar aplicação</h2><div class="stack">
+  <div class="two"><div><label class="l" for="ad">Data</label><input class="in" id="ad" type="date" value="${today()}" max="${today()}"></div><div><label class="l" for="am">Dose (mg)</label><input class="in" id="am" type="number" inputmode="decimal" step="0.25" value="${D.dose}"></div></div>
+  <div><label class="l">Local da aplicação</label>${chipsHTML(SITES,loc,'al')}<p class="xs mut" style="margin:8px 0 0">${L.length?'Na última vez foi '+esc(L[0].local.toLowerCase())+'. Já marquei o próximo do rodízio.':'Alterne o local toda semana para cuidar da pele.'}</p></div>
+  <button class="btn wine" id="as">Salvar aplicação</button></div>`,r=>{bindChips(r,'al');r.querySelector('#as').onclick=()=>{const mg=parseFloat(r.querySelector('#am').value),dt=r.querySelector('#ad').value;
+    if(!(mg>0)||!dt)return toast('Confira a data e a dose');const m=marca(mg);
+    D.aplic.push({id:uid(),data:dt,mg,u:isFinite(m)?m:null,local:lidos(r,'al')[0]||loc});salvar();fechaSheet();render();toast('Aplicação registrada. Até semana que vem!')}})}
+
+/* ----- ciclo ----- */
+const FLUXOS=['Mancha','Leve','Médio','Intenso'];
+const SINT_C=['Cólica','Dor de cabeça','Inchaço','Seios sensíveis','Dor nas costas','Espinhas','Irritação','Tristeza','Ansiedade','Vontade de doce','Cansaço','Enjoo','Corrimento','Libido alta','Sem sintomas'];
+function ciclo(){
+  const C=D.ciclo,hj=today();
+  const fl=Object.keys(C.dias).filter(d=>C.dias[d].fluxo).sort();
+  const ini=[];let ant=null;for(const d of fl){if(!ant||diffD(d,ant)>9)ini.push(d);ant=d}
+  if(C.ultimo&&!ini.some(s=>Math.abs(diffD(s,C.ultimo))<10)){ini.push(C.ultimo);ini.sort()}
+  const ds=[];for(let i=1;i<ini.length;i++){const x=diffD(ini[i],ini[i-1]);if(x>=20&&x<=45)ds.push(x)}
+  const ult=ds.slice(-3);const dur=ult.length?Math.round(ult.reduce((a,b)=>a+b,0)/ult.length):(+C.dur||28);
+  const lens=ini.map(s=>{let n=0;while(C.dias[addD(s,n)]&&C.dias[addD(s,n)].fluxo)n++;return n}).filter(n=>n>=2&&n<=10);
+  const men=lens.length?Math.round(lens.slice(-3).reduce((a,b)=>a+b,0)/Math.min(3,lens.length)):(+C.menst||5);
+  const last=ini[ini.length-1]||null;
+  let prox=last?addD(last,dur):null;const atraso=prox&&diffD(hj,prox)>0?diffD(hj,prox):0;
+  return {ini,dur,men,last,prox,atraso}}
+function tipoDia(d,I){const C=D.ciclo,hj=today();if(!I.last)return '';
+  if(C.dias[d]&&C.dias[d].fluxo)return 'm';
+  const k=Math.floor(diffD(d,I.last)/I.dur);if(k<0)return '';
+  const s=addD(I.last,k*I.dur),pos=diffD(d,s);
+  if(pos<I.men&&(k>0||d>hj)&&d>=hj)return 'p';
+  const ov=I.dur-14;if(pos===ov)return 'o';if(pos>=ov-5&&pos<=ov+1)return 'f';return ''}
+function statusCiclo(){const I=ciclo(),hj=today(),C=D.ciclo;if(!C.usa)return null;
+  if(!I.last)return {t:'Marque sua última menstruação',s:'Assim eu calculo a próxima, o período fértil e aviso quando não se pesar.',inchada:false};
+  const r=C.dias[hj];const emM=r&&r.fluxo;let n=0;if(emM){let d=hj;while(C.dias[d]&&C.dias[d].fluxo){n++;d=addD(d,-1)}}
+  const tp=tipoDia(hj,I);const falta=diffD(I.prox,hj);
+  if(emM)return {t:`Dia ${n} da menstruação`,s:`Fluxo ${r.fluxo.toLowerCase()}. Se cuide, beba água e descanse quando puder.`,inchada:true};
+  if(I.atraso)return {t:`Menstruação atrasada ${I.atraso} dia${I.atraso>1?'s':''}`,s:'Pequenos atrasos são comuns, ainda mais emagrecendo. Se ela não vier, converse com seu médico.',inchada:false};
+  if(tp==='o')return {t:'Dia provável da ovulação',s:'Você está no período fértil.',inchada:false};
+  if(tp==='f')return {t:'Período fértil',s:`A menstruação deve vir em ${falta} dias.`,inchada:false};
+  if(falta<=3)return {t:falta===0?'A menstruação deve vir hoje':`Menstruação em ${falta} dia${falta>1?'s':''}`,s:'É a fase da TPM: inchaço e vontade de doce são comuns.',inchada:true};
+  return {t:`Menstruação em ${falta} dias`,s:'Previsão para '+fD(I.prox,{weekday:'long',day:'2-digit',month:'short'})+'.',inchada:false}}
+function avisoPeso(){const st=statusCiclo();return st&&st.inchada?`<div class="alert"><b>Evite se pesar nestes dias.</b> Na menstruação e na TPM o corpo retém líquido e incha, e a balança pode mostrar até 1 a 2 kg a mais. Não é gordura! Espere a menstruação passar para se pesar e ver o seu peso real.</div>`:''}
+let calMes=null;
+function rCiclo(){const C=D.ciclo,I=ciclo(),st=statusCiclo(),hj=today();
+  if(!calMes)calMes=hj.slice(0,7);
+  const [y,m]=calMes.split('-').map(Number);const pri=new Date(y,m-1,1),nd=new Date(y,m,0).getDate(),off=pri.getDay();
+  const nomeMes=cap(pri.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}));
+  let cel='';for(let i=0;i<off;i++)cel+='<span></span>';
+  for(let d=1;d<=nd;d++){const ds=y+'-'+pad(m)+'-'+pad(d);const t=tipoDia(ds,I);const r=C.dias[ds];
+    cel+=`<button data-cd="${ds}" class="${t}${ds===hj?' t':''}${r&&r.sint&&r.sint.length?' s':''}" aria-label="${d}">${d}</button>`}
+  $('#v-ciclo').innerHTML=`${topo('Meu ciclo','Menstruação, período fértil e sintomas')}
+  ${!C.usa?`<div class="card"><p style="margin:0 0 12px">O acompanhamento do ciclo está desligado.</p><button class="btn" id="cOn">Ligar o acompanhamento</button></div>`:`
+  <div class="card hero"><div class="k">Hoje</div><div class="big">${esc(st.t)}</div><div class="k">${esc(st.s)}</div>
+    <div class="two" style="margin-top:16px"><button class="btn wh" id="cHoje">${C.dias[hj]&&C.dias[hj].fluxo?'Ver o dia de hoje':'Menstruei hoje'}</button><button class="btn" style="background:rgba(255,255,255,.14)" id="cSint">Como estou hoje</button></div></div>
+  ${avisoPeso()}
+  <div class="card"><div class="row between" style="margin-bottom:10px"><button class="x" id="cAnt" style="margin:0;font-size:22px" aria-label="Mês anterior">‹</button><h3>${nomeMes}</h3><button class="x" id="cPro" style="margin:0;font-size:22px" aria-label="Próximo mês">›</button></div>
+    <div class="cal">${['D','S','T','Q','Q','S','S'].map(w=>`<span class="wd">${w}</span>`).join('')}${cel}</div>
+    <div class="leg"><span><i style="background:var(--wine)"></i>Menstruação</span><span><i style="box-shadow:inset 0 0 0 2px #d77b9d"></i>Previsão</span><span><i style="background:#e3f1ea"></i>Fértil</span><span><i style="background:#2e7d5b"></i>Ovulação</span><span><i style="background:#e0a43a;border-radius:50%;width:8px;height:8px"></i>Sintomas</span></div>
+    <p class="xs mut" style="margin:10px 0 0">Toque em qualquer dia para marcar a menstruação ou os sintomas.</p></div>
+  <div class="stats"><div class="stat"><b>${I.dur} dias</b><span>Seu ciclo</span></div><div class="stat"><b>${I.men} dias</b><span>Menstruação</span></div><div class="stat"><b>${I.prox?fD(I.prox):'–'}</b><span>Próxima</span></div></div>
+  <div class="card stack"><h3>Ajustes do ciclo</h3>
+    <div><label class="l" for="cU">Primeiro dia da última menstruação</label><input class="in" id="cU" type="date" max="${hj}" value="${esc(C.ultimo||I.last||'')}"></div>
+    <div class="two"><div><label class="l" for="cD">Ciclo (dias)</label><input class="in" id="cD" type="number" inputmode="numeric" value="${esc(C.dur)}"></div><div><label class="l" for="cM">Menstruação (dias)</label><input class="in" id="cM" type="number" inputmode="numeric" value="${esc(C.menst)}"></div></div>
+    <p class="xs mut" style="margin:0">Com o tempo, o app aprende a duração real do seu ciclo pelos dias que você marcar.</p>
+    <button class="btn soft" id="cSalva">Salvar ajustes</button><button class="btn ghost" id="cOff">Não menstruo (desligar o ciclo)</button></div>
+  <p class="xs mut" style="text-align:center;margin:0 12px">As previsões são estimativas e não servem como método para evitar gravidez. Ciclo muito irregular ou dor forte? Fale com seu médico.</p>`}`;
+  const on=$('#cOn');if(on){on.onclick=()=>{C.usa=true;salvar();rCiclo()};return}
+  $('#cHoje').onclick=()=>sheetCiclo(hj,!(C.dias[hj]&&C.dias[hj].fluxo));$('#cSint').onclick=()=>sheetCiclo(hj);
+  $('#cAnt').onclick=()=>{const d=new Date(y,m-2,1);calMes=d.getFullYear()+'-'+pad(d.getMonth()+1);rCiclo()};
+  $('#cPro').onclick=()=>{const d=new Date(y,m,1);calMes=d.getFullYear()+'-'+pad(d.getMonth()+1);rCiclo()};
+  document.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>sheetCiclo(b.dataset.cd));
+  $('#cSalva').onclick=()=>{C.ultimo=$('#cU').value;C.dur=Math.min(45,Math.max(20,parseInt($('#cD').value)||28));C.menst=Math.min(10,Math.max(2,parseInt($('#cM').value)||5));salvar();rCiclo();toast('Ciclo salvo')};
+  $('#cOff').onclick=()=>{C.usa=false;salvar();rCiclo();toast('Acompanhamento do ciclo desligado')}}
+function sheetCiclo(d,marcarFluxo){const C=D.ciclo;const r=C.dias[d]||{fluxo:'',sint:[],obs:''};const fl=marcarFluxo&&!r.fluxo?'Médio':r.fluxo;
+  abreSheet(`<h2 style="margin-bottom:4px">${d===today()?'Hoje':cap(fD(d,{weekday:'long'}))}</h2><p class="sm mut" style="margin:0 0 14px">${fD(d,{day:'numeric',month:'long'})}</p><div class="stack">
+  <div><label class="l">Menstruação</label>${chipsHTML(FLUXOS,fl,'cf')}<p class="xs mut" style="margin:6px 0 0">Não está menstruada? Deixe sem marcar.</p></div>
+  <div><label class="l">O que você está sentindo?</label>${chipsHTML(SINT_C,r.sint||[],'cs',true)}</div>
+  <div><label class="l" for="co">Anotação</label><input class="in" id="co" value="${esc(r.obs||'')}" placeholder="Ex.: cólica forte de manhã"></div>
+  <button class="btn wine" id="cok">Salvar</button>${C.dias[d]?'<button class="btn ghost" id="cdel">Limpar este dia</button>':''}</div>`,x=>{bindChips(x,'cf');bindChips(x,'cs',true);
+    x.querySelector('#cok').onclick=()=>{const f=lidos(x,'cf')[0]||'',s=lidos(x,'cs'),o=x.querySelector('#co').value.trim();
+      if(!f&&!s.length&&!o)delete C.dias[d];else C.dias[d]={fluxo:f,sint:s,obs:o};
+      if(f&&!C.usa)C.usa=true;salvar();fechaSheet();render();toast(f?'Menstruação marcada':'Dia salvo')};
+    const dl=x.querySelector('#cdel');if(dl)dl.onclick=()=>{delete C.dias[d];salvar();fechaSheet();render();toast('Dia limpo')}})}
+
+/* ----- peso ----- */
+function rPeso(){
+  const P=pesosOrd(),ini=P[0],at=P[P.length-1],h=(+D.perfil.altura||0)/100,meta=+D.perfil.meta||0;
+  const perdeu=ini&&at?ini.kg-at.kg:0,imc=at&&h?at.kg/h/h:null;
+  const falta=at&&meta?Math.max(0,at.kg-meta):null;const prog=ini&&meta&&ini.kg>meta?Math.min(1,Math.max(0,perdeu/(ini.kg-meta))):null;
+  const cin=P.filter(p=>p.cintura);
+  $('#v-peso').innerHTML=`${topo('Meu peso','Cada quilo conta uma história')}
+  <div class="card hero"><div class="k">Você já perdeu</div><div class="big" style="font-size:44px">${n1(Math.max(0,perdeu))} kg</div><div class="k">${ini?`Desde ${fD(ini.data,{day:'numeric',month:'long'})} · ${ini.kg?n1(perdeu/ini.kg*100)+'% do peso':''}`:'Registre sua primeira pesagem'}</div>
+  ${prog!=null?`<div style="margin-top:14px;height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden"><div style="height:100%;width:${prog*100}%;background:linear-gradient(90deg,#f4a9c7,#fff);border-radius:9px"></div></div><div class="k" style="margin-top:6px">${Math.round(prog*100)}% do caminho até ${n1(meta)} kg</div>`:''}</div>
+  ${avisoPeso()}
+  <div class="stats"><div class="stat"><b>${at?n1(at.kg):'–'}</b><span>Peso atual (kg)</span></div><div class="stat"><b>${imc?n1(imc):'–'}</b><span>IMC</span></div><div class="stat"><b>${falta!=null?n1(falta)+' kg':'–'}</b><span>Falta para a meta</span></div></div>
+  <div class="card"><h3 style="margin-bottom:8px">Sua evolução</h3><div class="chart" id="pc"><svg></svg></div></div>
+  ${cin.length?`<div class="card"><h3 style="margin-bottom:4px">Cintura</h3><p class="mut sm" style="margin:0">${n1(cin[0].cintura)} cm → ${n1(cin[cin.length-1].cintura)} cm${cin.length>1&&cin[0].cintura>cin[cin.length-1].cintura?` · <b style="color:var(--ok)">−${n1(cin[0].cintura-cin[cin.length-1].cintura)} cm</b>`:''}</p></div>`:''}
+  <div class="card"><h3 style="margin-bottom:6px">Pesagens</h3><div class="list">${P.length?P.slice().reverse().map((p,i,a)=>{const ant=a[i+1];const d=ant?p.kg-ant.kg:0;return `<div class="li"><span>${fD(p.data,{day:'2-digit',month:'short',year:'2-digit'})}</span><span class="r"><b>${n1(p.kg)} kg</b>${ant&&d?` <span class="tag ${d<0?'ok':'warn'}">${d<0?'':'+'}${n1(d)}</span>`:''} <button class="x" data-dp="${esc(p.id)}">Apagar</button></span></div>`}).join(''):'<p class="mut">Nenhuma pesagem ainda.</p>'}</div></div>
+  <button class="btn" id="pN">${ic('plus')} Nova pesagem</button>`;
+  $('#pN').onclick=sheetPeso;
+  document.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>confirma('Apagar esta pesagem?',()=>{D.pesos=D.pesos.filter(p=>p.id!==b.dataset.dp);salvar();render()}));
+  desenhaPeso();
+}
+function desenhaPeso(){const box=$('#pc');if(!box||box.offsetParent===null)return;const svg=box.querySelector('svg');const W=box.clientWidth,H=box.clientHeight,P=pesosOrd();
+  if(P.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#7a6a74" font-size="14">O gráfico aparece a partir da 2ª pesagem</text>`;return}
+  const meta=+D.perfil.meta||0;const vs=P.map(p=>p.kg).concat(meta?[meta]:[]);const mn=Math.floor(Math.min(...vs)-1),mx=Math.ceil(Math.max(...vs)+1);
+  const t0=pd(P[0].data)-0,t1=Math.max(pd(P[P.length-1].data)-0,t0+864e5*7);const l=36,r=12,tp=12,b=26;
+  const X=d=>l+(W-l-r)*(pd(d)-t0)/(t1-t0),Y=v=>tp+(H-tp-b)*(mx-v)/(mx-mn);
+  let g='';for(let i=0;i<=3;i++){const v=mn+(mx-mn)*i/3;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#efe3ea"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#7a6a74">${Math.round(v)}</text>`}
+  const pts=P.map(p=>X(p.data)+','+Y(p.kg)).join(' ');
+  const mt=meta?`<line x1="${l}" x2="${W-r}" y1="${Y(meta)}" y2="${Y(meta)}" stroke="#c0416f" stroke-dasharray="5 5"/><text x="${W-r}" y="${Y(meta)-5}" text-anchor="end" font-size="11" font-weight="700" fill="#c0416f">meta ${n1(meta)}</text>`:'';
+  const tk=[P[0],P[P.length-1]];
+  svg.innerHTML=`${g}${mt}<polygon points="${X(P[0].data)},${H-b} ${pts} ${X(P[P.length-1].data)},${H-b}" fill="#7a1f3e" opacity=".1"/><polyline points="${pts}" fill="none" stroke="#7a1f3e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${P.map(p=>`<circle cx="${X(p.data)}" cy="${Y(p.kg)}" r="4" fill="#fff" stroke="#4a1d4f" stroke-width="2.4"/>`).join('')}${tk.map((p,i)=>`<text x="${X(p.data)}" y="${H-6}" text-anchor="${i?'end':'start'}" font-size="11" fill="#7a6a74">${fD(p.data)}</text>`).join('')}`}
+function sheetPeso(){abreSheet(`<h2 style="margin-bottom:14px">Nova pesagem</h2><div class="stack">${avisoPeso()}<div class="two"><div><label class="l" for="pd">Data</label><input class="in" id="pd" type="date" value="${today()}" max="${today()}"></div><div><label class="l" for="pk">Peso (kg)</label><input class="in" id="pk" type="number" inputmode="decimal" step="0.1" placeholder="${esc(pesoAtual()||'')}"></div></div>
+  <div><label class="l" for="pw">Cintura (cm, se quiser)</label><input class="in" id="pw" type="number" inputmode="decimal" step="0.5"></div><button class="btn" id="ps">Salvar pesagem</button></div>`,r=>{r.querySelector('#ps').onclick=()=>{const kg=parseFloat(r.querySelector('#pk').value),dt=r.querySelector('#pd').value;
+    if(!(kg>30)||!dt)return toast('Escreva o peso');const ant=pesoAtual();const ex=D.pesos.find(p=>p.data===dt);const c=parseFloat(r.querySelector('#pw').value)||null;
+    if(ex){ex.kg=kg;if(c)ex.cintura=c}else D.pesos.push({id:uid(),data:dt,kg,cintura:c});salvar();fechaSheet();render();toast(ant&&kg<ant?'−'+n1(ant-kg)+' kg! Que orgulho 💜':'Pesagem salva')}})}
+
+/* ----- mais ----- */
+function rMais(){
+  $('#v-mais').innerHTML=`${topo('Mais','Ajustes, dicas e ajuda')}
+  <div class="card menu"><div class="list">
+    <div class="li" data-m="frasco"><span>Meu frasco e seringa</span>${ic('chev')}</div>
+    <div class="li" data-m="perfil"><span>Meus dados e metas</span>${ic('chev')}</div>
+    <div class="li" data-m="conta"><span>Minha conta e código</span>${ic('chev')}</div>
+    <div class="li" data-m="instalar"><span>Instalar no celular</span>${ic('chev')}</div>
+    <div class="li" data-m="avaliar"><span>Avaliar o Dose Leve</span>${ic('chev')}</div>
+    <a class="li" style="color:inherit;text-decoration:none" href="${zap('Oi! Uso o Dose Leve e preciso de ajuda.')}" target="_blank" rel="noopener"><span>Falar com o suporte</span>${ic('chev')}</a>
+  </div></div>
+  <div class="card"><h3 style="margin-bottom:4px">Dicas para o seu tratamento</h3>${TIPS.map(t=>`<details class="tip"><summary>${t[0]}</summary><p>${t[1]}</p></details>`).join('')}</div>
+  <p class="xs mut" style="text-align:center;margin:4px 12px">O Dose Leve ajuda você a se organizar. Ele não substitui a orientação do seu médico: siga sempre a dose e a diluição que ele indicou.</p>`;
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>({frasco:sheetFrasco,perfil:sheetPerfil,conta:sheetConta,instalar:sheetInstalar,avaliar:sheetAvaliar})[b.dataset.m]());
+}
+function sheetAvaliar(){let est=0;abreSheet(`<h2 style="margin-bottom:6px">O que você está achando?</h2><p class="sm mut" style="margin:0 0 12px">Sua opinião me ajuda a deixar o Dose Leve cada vez melhor.</p><div class="stack">
+  <div class="row" id="st" style="gap:6px">${[1,2,3,4,5].map(i=>`<button type="button" data-e="${i}" aria-label="${i} estrelas" style="border:0;background:none;font-size:38px;line-height:1;color:#e8d6df;cursor:pointer;min-height:48px">★</button>`).join('')}</div>
+  <div><label class="l" for="ac">Conte em poucas palavras</label><textarea class="in" id="ac" placeholder="O que mais te ajudou?"></textarea></div>
+  <div><label class="l" for="as2">Alguma sugestão?</label><input class="in" id="as2" placeholder="O que você gostaria que o app tivesse"></div>
+  <label class="row sm" style="gap:10px;align-items:flex-start"><input type="checkbox" id="ap" style="width:22px;height:22px;margin:2px 0 0;flex:none"> Pode mostrar meu comentário e meu primeiro nome na página do Dose Leve.</label>
+  <button class="btn" id="ae">Enviar avaliação</button></div>`,r=>{
+    const pinta=()=>r.querySelectorAll('[data-e]').forEach(b=>b.style.color=+b.dataset.e<=est?'#e0a43a':'#e8d6df');
+    r.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{est=+b.dataset.e;pinta()});
+    r.querySelector('#ae').onclick=async()=>{if(!est)return toast('Toque nas estrelas para dar sua nota');if(DEMO){fechaSheet();return toast('Na demonstração a avaliação não é enviada')}
+      try{const x=await rpc('dl_avaliar',{p_email:A.email,p_codigo:A.codigo,p_aparelho:aparelho(),p_estrelas:est,p_comentario:r.querySelector('#ac').value.trim(),p_sugestao:r.querySelector('#as2').value.trim(),p_publicar:r.querySelector('#ap').checked,p_nome:D.perfil.nome||''});
+        if(x&&x.ok){fechaSheet();toast('Obrigada pela avaliação! 💜')}else toast('Não deu certo, tente de novo')}catch(e){toast('Sem internet agora. Tente mais tarde.')}}})}
+function sheetFrasco(){const F=D.frasco;
+  const usado=F.aberto?D.aplic.filter(a=>a.data>=F.aberto).reduce((s,a)=>s+ +a.mg,0):0,resta=+F.mg>0&&F.aberto?Math.max(0,F.mg-usado):null;
+  abreSheet(`<h2 style="margin-bottom:14px">Meu frasco</h2><div class="stack">
+  <div class="two"><div><label class="l" for="fm">Total do frasco (mg)</label><input class="in" id="fm" type="number" inputmode="decimal" step="0.5" value="${esc(F.mg)}"></div><div><label class="l" for="fl">Quantos mL</label><input class="in" id="fl" type="number" inputmode="decimal" step="0.1" value="${esc(F.ml)}"></div></div>
+  <div><label class="l" for="fc">Concentração (mg por mL)</label><input class="in" id="fc" type="number" inputmode="decimal" step="0.1" value="${esc(F.conc)}"></div>
+  <div><label class="l" for="fa">Data em que abri este frasco</label><input class="in" id="fa" type="date" value="${esc(F.aberto)}"></div>
+  ${resta!=null?`<div class="hint">Já usou ${n1(usado,2)} mg deste frasco. Restam cerca de <b>${n1(resta,2)} mg</b>: dá para <b>${Math.floor(resta/D.dose+1e-6)} dose(s)</b> de ${n1(D.dose,2)} mg.</div>`:'<p class="xs mut" style="margin:0">Com o total do frasco e a data de abertura, eu aviso quantas doses ainda restam.</p>'}
+  <div><label class="l">Seringa</label><div class="seg" id="fs">${SYRS.map(s=>`<button type="button" data-s="${s}" class="${F.seringa===s?'on':''}">${s} unidades</button>`).join('')}</div></div>
+  <button class="btn" id="fo">Salvar</button></div>`,r=>{
+    const calc=()=>{const m=parseFloat(r.querySelector('#fm').value),l=parseFloat(r.querySelector('#fl').value);if(m>0&&l>0)r.querySelector('#fc').value=+(m/l).toFixed(2)};r.querySelector('#fm').oninput=calc;r.querySelector('#fl').oninput=calc;
+    r.querySelectorAll('#fs button').forEach(b=>b.onclick=()=>r.querySelectorAll('#fs button').forEach(c=>c.classList.toggle('on',c===b)));
+    r.querySelector('#fo').onclick=()=>{F.mg=parseFloat(r.querySelector('#fm').value)||'';F.ml=parseFloat(r.querySelector('#fl').value)||'';F.conc=parseFloat(r.querySelector('#fc').value)||'';F.aberto=r.querySelector('#fa').value;F.seringa=+r.querySelector('#fs .on').dataset.s;salvar();fechaSheet();render();toast('Frasco salvo')}})}
+function sheetPerfil(){const P=D.perfil;abreSheet(`<h2 style="margin-bottom:14px">Meus dados e metas</h2><div class="stack">
+  <div><label class="l" for="pn">Nome</label><input class="in" id="pn" value="${esc(P.nome)}"></div>
+  <div class="two"><div><label class="l" for="ph">Altura (cm)</label><input class="in" id="ph" type="number" inputmode="numeric" value="${esc(P.altura)}"></div><div><label class="l" for="pm">Peso meta (kg)</label><input class="in" id="pm" type="number" inputmode="decimal" step="0.1" value="${esc(P.meta)}"></div></div>
+  <div><label class="l">Dia da aplicação</label>${chipsHTML(DIAS,P.dia===''?'':DIAS[P.dia],'pdia')}</div>
+  <div class="hint">Sua meta de água: <b>${n1(metaAgua()/1000)} litros por dia</b> (35 ml por quilo do seu peso atual).</div>
+  <button class="btn" id="po">Salvar</button></div>`,r=>{bindChips(r,'pdia');r.querySelector('#po').onclick=()=>{P.nome=r.querySelector('#pn').value.trim()||P.nome;P.altura=parseFloat(r.querySelector('#ph').value)||'';P.meta=parseFloat(r.querySelector('#pm').value)||'';const d=lidos(r,'pdia')[0];if(d)P.dia=DIAS.indexOf(d);salvar();fechaSheet();render();toast('Dados salvos')}})}
+function sheetConta(){abreSheet(`<h2 style="margin-bottom:14px">Minha conta</h2><div class="stack">
+  ${DEMO?'<p>Você está na demonstração.</p>':`<div><div class="sm mut">E-mail</div><b>${esc(A&&A.email)}</b></div><div><div class="sm mut" style="margin-bottom:6px">Código de acesso</div><div class="code">${esc(A&&A.codigo)}</div></div>
+  <p class="xs mut" style="margin:0">Seu acesso é pessoal e funciona em um celular por vez. Se entrar em outro aparelho, este é desconectado. Seus dados ficam salvos na nuvem e voltam quando você entrar de novo.</p>
+  <button class="btn soft" id="cc">Copiar código</button><button class="btn ghost" id="cs">Sair deste celular</button>`}</div>`,r=>{const c=r.querySelector('#cc');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(A.codigo);toast('Código copiado')}catch(e){}};
+    const s=r.querySelector('#cs');if(s)s.onclick=async()=>{await enviaNuvem();fechaSheet();sair('')}})}
+function sheetInstalar(){abreSheet(`<h2 style="margin-bottom:14px">Deixe o Dose Leve como app</h2><div class="stack">
+  <div class="card"><h3 style="margin-bottom:6px">iPhone</h3><p class="sm" style="margin:0">Abra no <b>Safari</b>. Toque em <b>Compartilhar</b> (o quadrado com a setinha para cima), role e toque em <b>Adicionar à Tela de Início</b>, depois em <b>Adicionar</b>.</p></div>
+  <div class="card"><h3 style="margin-bottom:6px">Android</h3><p class="sm" style="margin:0">Abra no <b>Chrome</b>. Toque nos <b>3 pontinhos</b> lá em cima e depois em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p></div>
+  ${instalar?'<button class="btn" id="ib">Instalar agora</button>':''}<button class="btn soft" id="ic">Fechar</button></div>`,r=>{r.querySelector('#ic').onclick=fechaSheet;const b=r.querySelector('#ib');if(b)b.onclick=async()=>{instalar.prompt();instalar=null;fechaSheet()}})}
+let instalar=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalar=e});
+
+/* ======= demonstração ======= */
+function dadosDemo(){const d=novo();d.ok=true;d.perfil={nome:'Ana',altura:165,meta:70,dia:new Date().getDay()};d.frasco={mg:60,ml:2,conc:30,aberto:addD(today(),-20),seringa:50};d.dose=5;
+  const ini=addD(today(),-55);const kg=[88.4,87.1,86.2,85.6,84.3,83.5,82.9,81.8];
+  for(let i=0;i<8;i++){const dt=addD(ini,i*7);d.aplic.push({id:'a'+i,data:dt,mg:i<4?2.5:5,u:i<4?8:16,local:SITES[i%6]});d.pesos.push({id:'p'+i,data:dt,kg:kg[i],cintura:i%3===0?98-i:null})}
+  d.notas=[{id:'n1',data:addD(today(),-1),humor:'Bem',sint:['Pouca fome','Roupa mais folgada'],texto:'A calça jeans voltou a fechar! Almocei metade do prato e fiquei satisfeita.'},{id:'n2',data:addD(today(),-6),humor:'Cansada',sint:['Náusea'],texto:'Um pouco de enjoo à tarde. Chá de gengibre ajudou.'}];
+  d.ciclo={usa:true,dur:28,menst:5,ultimo:addD(today(),-12),dias:{}};for(const b of [-40,-12])for(let k=0;k<5;k++)d.ciclo.dias[addD(today(),b+k)]={fluxo:['Médio','Intenso','Médio','Leve','Mancha'][k],sint:k<2?['Cólica','Inchaço']:[],obs:''};
+  d.agua={[today()]:1200};d.at=Date.now();return d}
+
+/* ======= início ======= */
+if('serviceWorker' in navigator&&!DEMO&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(window.self!==window.top)document.documentElement.classList.add('framed');
+if(DEMO){D=dadosDemo();const m=location.hash.match(/demo-(inicio|dose|diario|ciclo|peso|mais)/);if(m)aba=m[1];iniciar()}
+else if(!A)telaEntrar('');
+else{iniciar();puxaNuvem().then(m=>{if(m&&D.ok)render()});confere()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!DEMO&&A){confere();if(aba==='inicio'&&!$('#app').hidden)rInicio()}else if(document.visibilityState==='hidden')enviaNuvem()});
+}
+</script>
+</body>
+</html>

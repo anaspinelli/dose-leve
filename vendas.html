@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dose Leve | Sua dose certa na seringa, toda semana</title>
+<meta name="description" content="O app que mostra quanto puxar na seringa, lembra o dia da aplicação e acompanha cada quilo que você perde com o Mounjaro.">
+<meta property="og:title" content="Dose Leve: nunca mais fique na dúvida de quanto puxar na seringa">
+<meta property="og:description" content="Sua dose desenhada na seringa, diário do tratamento, meta de água e seu emagrecimento num app só. R$ 37,90.">
+<meta property="og:image" content="https://anaspinelli.github.io/dose-leve/capa.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4a1d4f">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#fbf7f9;--ink:#161015;--mut:#6f5f69;--line:#ecdfe7;--soft:#f5eaf0;--plum:#4a1d4f;--wine:#7a1f3e;--rose:#c0416f;--pink:#f4a9c7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(36px,6.4vw,60px)}h2{font-size:clamp(28px,4.4vw,42px)}h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+.band{padding:clamp(56px,8vw,104px) 0}
+.dark{background:linear-gradient(160deg,var(--plum),#2a0f2d 60%,#160716);color:#fff}
+.dark .mut{color:#e3c7da}
+.mut{color:var(--mut)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:16px 28px;border-radius:18px;background:var(--wine);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 16px 30px -14px rgba(122,31,62,.9);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta.wh{background:#fff;color:var(--plum);box-shadow:0 16px 30px -14px rgba(0,0,0,.6)}
+.cta.ghost{background:transparent;border:2px solid rgba(255,255,255,.35);box-shadow:none}
+.cta.full{width:100%}
+/* topo */
+.bar{position:sticky;top:0;z-index:10;background:rgba(251,247,249,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px Fraunces,serif;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:11px}
+.bar .cta{min-height:44px;padding:10px 18px;font-size:15px;border-radius:13px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 20px 72px}
+.hero .kick{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin-bottom:18px}
+.hero p.sub{font-size:20px;margin:18px 0 28px;color:#f0dcea;max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ok{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px;color:#e3c7da}
+.hero .ok span::before{content:"✓ ";color:var(--pink);font-weight:800}
+/* celular */
+.phone{position:relative;width:292px;height:632px;border-radius:46px;background:#161015;padding:11px;box-shadow:0 40px 70px -30px rgba(0,0,0,.75),inset 0 0 0 2px #3a2a35;margin:0 auto;flex:none}
+.phone .scr{width:270px;height:610px;border-radius:36px;overflow:hidden;background:var(--bg);position:relative}
+.phone iframe{width:390px;height:881px;border:0;transform:scale(.6923);transform-origin:0 0;display:block}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:20px;background:#161015;z-index:2}
+.tip{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);white-space:nowrap;z-index:3}
+.hero .ph{position:relative}
+.t1{left:-40px;top:120px}.t2{right:-30px;bottom:140px}
+/* dores */
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:34px}
+.pain{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 22px;font-size:18px}
+.pain b{display:block;font:700 19px Fraunces,serif;margin-bottom:4px;color:var(--wine)}
+.turn{margin-top:34px;font:600 clamp(22px,3vw,28px)/1.3 Fraunces,serif;max-width:30em}
+/* recursos */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat.rev .txt{order:2}
+.feat .num{display:inline-block;font:700 15px Figtree;color:var(--rose);background:var(--soft);border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.feat p{font-size:18px;margin-top:14px;color:#3d2f38}
+.feat ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.feat li{padding-left:28px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--wine);box-shadow:inset 0 0 0 4px var(--soft)}
+.try{margin-top:18px;font-weight:700;color:var(--wine);font-size:16px}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;counter-reset:s}
+.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--pink);color:var(--plum);font:700 22px Fraunces,serif;margin-bottom:14px}
+.step p{color:#ecd6e4;margin-top:6px}
+/* oferta */
+.offer{max-width:620px;margin:0 auto;background:#fff;border-radius:30px;padding:clamp(26px,4vw,40px);box-shadow:0 30px 60px -30px rgba(74,29,79,.55);border:1px solid var(--line);text-align:center}
+.offer ul{list-style:none;padding:0;margin:22px 0;text-align:left;display:flex;flex-direction:column;gap:10px}
+.offer li{padding:12px 14px 12px 44px;background:var(--soft);border-radius:14px;position:relative;font-weight:600}
+.offer li::before{content:"✓";position:absolute;left:16px;top:11px;color:var(--wine);font-weight:800}
+.price{font:700 clamp(54px,10vw,76px)/1 Fraunces,serif;color:var(--wine);margin:6px 0 4px}
+.price small{font-size:.4em;color:var(--plum)}
+.old{text-decoration:line-through;color:var(--mut);font-weight:600}
+.pay{font-size:14px;color:var(--mut);margin-top:12px}
+.guar{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;max-width:620px;margin:22px auto 0;text-align:left;background:var(--soft);border-radius:22px;padding:18px 22px}
+.seal{width:70px;height:70px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;text-align:center;font:700 13px/1.1 Figtree}
+.seal b{display:block;font:700 26px Fraunces,serif}
+/* faq */
+.faq{max-width:760px;margin:30px auto 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:4px 20px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:18px;padding:16px 0;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--rose);font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 0 18px;color:#3d2f38}
+.foot{padding:34px 0 120px;font-size:14px;color:var(--mut);text-align:center}
+.foot p{max-width:46em;margin:0 auto 8px}
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:none}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;text-align:left;padding-top:36px}
+  .hero .ph{margin-top:8px}
+  .t1{left:-6px;top:70px}.t2{right:-6px}
+  .feat,.feat.rev{grid-template-columns:1fr;gap:28px;padding:36px 0}
+  .feat.rev .txt{order:0}
+  .steps{grid-template-columns:1fr}
+  .sticky{display:block}
+  .bar .cta{display:none}
+}
+@media(max-width:360px){.phone{transform:scale(.9);margin:-30px auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="brand" href="#topo"><img src="icon-192.png" alt="">Dose Leve</a>
+  <a class="cta" href="#comprar">Quero o meu</a>
+</div></header>
+
+<section class="dark" id="topo">
+  <div class="in hero">
+    <div>
+      <span class="kick">Para quem usa Mounjaro ou tirzepatida com seringa</span>
+      <h1>Nunca mais fique na dúvida de quanto puxar na seringa.</h1>
+      <p class="sub">O Dose Leve mostra a sua dose desenhada na seringa, lembra o dia da aplicação, cuida da sua água e acompanha cada quilo que você perde. Tudo no seu celular.</p>
+      <div class="acts"><a class="cta wh" href="#comprar">Quero o Dose Leve</a></div>
+      <div class="ok"><span>Funciona no iPhone e no Android</span><span>Seringa de 30, 50 ou 100</span><span>Pagamento único</span></div>
+    </div>
+    <div class="ph">
+      <div class="phone"><div class="scr"><iframe src="index.html#demo-inicio" title="Demonstração do Dose Leve" loading="eager"></iframe></div></div>
+      <div class="tip t1">Puxe até o 16 ✓</div>
+      <div class="tip t2">Próxima dose: amanhã 💜</div>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="in">
+  <h2>Se você usa Mounjaro, provavelmente já passou por isso:</h2>
+  <div class="pains">
+    <div class="pain"><b>"É no 8 ou no 9?"</b>Fica olhando para os tracinhos da seringa, com medo de puxar errado.</div>
+    <div class="pain"><b>"Que dia eu apliquei mesmo?"</b>A semana passa voando e bate a dúvida se já está na hora.</div>
+    <div class="pain"><b>"Onde foi a última vez?"</b>Barriga, coxa, braço… e a pele reclamando porque repetiu o lugar.</div>
+    <div class="pain"><b>"Bebi água hoje?"</b>Sem fome, você esquece de beber, e o intestino sente.</div>
+    <div class="pain"><b>"Será que estou emagrecendo?"</b>Sem anotar, você não enxerga o quanto já evoluiu.</div>
+    <div class="pain"><b>"Por que a balança subiu?"</b>Na menstruação o corpo incha, e você acha que engordou.</div>
+    <div class="pain"><b>"Mudou a dose, e agora?"</b>Subiu de 2,5 para 5 mg e o cálculo da seringa muda junto.</div>
+  </div>
+  <p class="turn">O Dose Leve resolve tudo isso numa tela só, para você aplicar tranquila e só pensar no resultado.</p>
+</div></section>
+
+<section class="band" style="background:#fff;padding-top:24px"><div class="in">
+  <div class="feat">
+    <div class="txt"><span class="num">A seringa certinha</span><h2>Sua dose desenhada na seringa, no tracinho exato.</h2>
+      <p>Você coloca a dose e o frasco uma vez, e o app mostra até onde puxar, num desenho igual à sua seringa. Usa a de 50? A de 100? Ele ajusta sozinho.</p>
+      <ul><li>Número redondo, no tracinho que dá para ver</li><li>Modo treino: puxe o êmbolo com o dedo até a marca</li><li>Tabela com todas as doses, de 2,5 a 15 mg</li></ul>
+      <p class="try">Toque no celular ao lado e experimente 👉</p></div>
+    <div class="phone"><div class="scr"><iframe src="index.html#demo-dose" title="Tela da seringa" loading="lazy"></iframe></div></div>
+  </div>
+  <div class="feat rev">
+    <div class="txt"><span class="num">Diário do tratamento</span><h2>Dia 1, dia 2, dia 30… sua história, anotada.</h2>
+      <p>Anote como você está, os sintomas, o que comeu, as vitórias. O app conta os dias do tratamento sozinho e guarda cada aplicação com o local, para você fazer o rodízio certinho.</p>
+      <ul><li>Humor e sintomas com um toque</li><li>Sugere o próximo local de aplicação</li><li>Tudo numa linha do tempo bonita de ver</li></ul></div>
+    <div class="phone"><div class="scr"><iframe src="index.html#demo-diario" title="Tela do diário" loading="lazy"></iframe></div></div>
+  </div>
+  <div class="feat">
+    <div class="txt"><span class="num">Água e lembrete</span><h2>A meta de água certa para o seu corpo.</h2>
+      <p>Pelo seu peso, o Dose Leve calcula quantos litros você precisa por dia. É só tocar em +200 ml, +300 ml… e ver o círculo encher. No Início, ele já avisa quando é dia de aplicar.</p>
+      <ul><li>Meta de água calculada pelo seu peso</li><li>Contagem regressiva até a próxima dose</li><li>Uma dica nova de cuidado todo dia</li></ul></div>
+    <div class="phone"><div class="scr"><iframe src="index.html#demo-inicio" title="Tela inicial" loading="lazy"></iframe></div></div>
+  </div>
+  <div class="feat rev">
+    <div class="txt"><span class="num">Meu ciclo</span><h2>Seu ciclo junto do tratamento.</h2>
+      <p>Marque a menstruação com um toque e veja a previsão da próxima, o período fértil e a ovulação no calendário. Anote cólica, inchaço, dor de cabeça e o que mais sentir.</p>
+      <ul><li>Calendário com menstruação, período fértil e ovulação</li><li>Fluxo e sintomas de cada dia</li><li>Avisa quando não se pesar, porque na menstruação o corpo incha</li></ul></div>
+    <div class="phone"><div class="scr"><iframe src="index.html#demo-ciclo" title="Tela do ciclo" loading="lazy"></iframe></div></div>
+  </div>
+  <div class="feat">
+    <div class="txt"><span class="num">Seu emagrecimento</span><h2>Cada quilo a menos, comemorado.</h2>
+      <p>Registre seu peso e sua cintura e veja o gráfico descendo. O app mostra quanto você já perdeu, seu IMC e quanto falta para a sua meta.</p>
+      <ul><li>Gráfico da sua evolução</li><li>Barra de progresso até a meta</li><li>Medida da cintura, porque nem tudo é balança</li></ul></div>
+    <div class="phone"><div class="scr"><iframe src="index.html#demo-peso" title="Tela do peso" loading="lazy"></iframe></div></div>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="in">
+  <h2>Comece em 2 minutos</h2>
+  <div class="steps">
+    <div class="step"><h3>Garanta o seu</h3><p>Pague no Pix, no cartão ou no boleto. Pagamento único, sem mensalidade.</p></div>
+    <div class="step"><h3>Entre com seu e-mail</h3><p>Use o mesmo e-mail da compra. Na primeira vez, é só o e-mail, sem senha para decorar.</p></div>
+    <div class="step"><h3>Coloque no celular</h3><p>Adicione à tela de início e o Dose Leve fica com ícone, igual a um aplicativo.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="comprar"><div class="in">
+  <div class="offer">
+    <h2>Tudo isso por menos que um lanche</h2>
+    <ul>
+      <li>Calculadora da seringa (30, 50 e 100 unidades)</li>
+      <li>Modo treino para puxar a dose certinha</li>
+      <li>Lembrete e contagem do dia da aplicação</li>
+      <li>Rodízio dos locais de aplicação</li>
+      <li>Diário do tratamento, dia a dia</li>
+      <li>Meta de água pelo seu peso</li>
+      <li>Acompanhamento do ciclo menstrual e período fértil</li>
+      <li>Gráfico do peso, IMC e meta</li>
+      <li>Controle do frasco: quantas doses ainda restam</li>
+      <li>Dicas de cuidado, alimentação e armazenamento</li>
+      <li>Seus dados salvos na nuvem, com acesso só seu</li>
+    </ul>
+    <div class="price"><small>R$</small> 37,90</div>
+    <p class="mut">Pagamento único. Use o tempo todo do tratamento.</p>
+    <a class="cta full" style="margin-top:22px" href="__CHECKOUT__">Quero o Dose Leve agora</a>
+    <p class="pay">Pix, cartão ou boleto · Compra segura pela Kiwify · Acesso liberado na hora no Pix e no cartão</p>
+  </div>
+  <div class="guar"><div class="seal"><span><b>7</b>dias</span></div><div><h3 style="margin-bottom:4px">Garantia de 7 dias</h3><p class="mut">Se não gostar, é só pedir o reembolso em até 7 dias. Você recebe 100% de volta, sem perguntas.</p></div></div>
+</div></section>
+
+<section class="band" style="background:#fff"><div class="in">
+  <h2 style="text-align:center">Perguntas frequentes</h2>
+  <div class="faq">
+    <details><summary>Preciso baixar na loja de aplicativos?</summary><p>Não. Você abre o link, entra com seu e-mail e adiciona à tela de início. Ele fica com ícone no celular, igualzinho a um aplicativo. Funciona no iPhone e no Android.</p></details>
+    <details><summary>Serve para a minha seringa?</summary><p>Sim. Funciona com as seringas de insulina de 30, 50 e 100 unidades. Você escolhe a sua, e o desenho e o número mudam na hora.</p></details>
+    <details><summary>E se o médico aumentar a minha dose?</summary><p>É só tocar na nova dose (2,5, 5, 7,5, 10, 12,5 ou 15 mg, ou qualquer outra) e o app recalcula na hora quanto puxar.</p></details>
+    <details><summary>Funciona com a tirzepatida manipulada?</summary><p>Sim. Você informa a concentração do seu frasco (está no rótulo ou na receita da farmácia) e o cálculo é feito para ele.</p></details>
+    <details><summary>Tem mensalidade?</summary><p>Não. Você paga uma vez só e usa durante todo o tratamento.</p></details>
+    <details><summary>Se eu trocar de celular, perco tudo?</summary><p>Não. Seus dados ficam salvos na nuvem. No celular novo, você entra com seu e-mail e seu código de acesso, e está tudo lá.</p></details>
+    <details><summary>Posso dividir com uma amiga?</summary><p>O acesso é pessoal e funciona em um celular por vez. Se outra pessoa entrar com o seu e-mail, o seu celular é desconectado. Cada uma precisa ter o seu, para os dados de uma não se misturarem com os da outra.</p></details>
+    <details><summary>O app substitui o médico?</summary><p>Não. O Dose Leve ajuda você a se organizar e a seguir o que o médico passou. A dose e a diluição são sempre as que ele indicar.</p></details>
+  </div>
+  <div style="text-align:center;margin-top:34px"><a class="cta" href="#comprar">Quero o Dose Leve por R$ 37,90</a></div>
+</div></section>
+
+<footer class="foot"><div class="in">
+  <p>O Dose Leve é uma ferramenta de organização e não substitui a orientação do seu médico ou farmacêutico.</p>
+  <p>Mounjaro® é marca registrada da Eli Lilly and Company. O Dose Leve é um aplicativo independente, sem ligação com a fabricante.</p>
+  <p style="margin-top:14px">Dúvidas? Fale com a gente pelo <a href="https://wa.me/5581994832686?text=Oi!%20Quero%20saber%20mais%20sobre%20o%20Dose%20Leve." target="_blank" rel="noopener" style="color:var(--wine);font-weight:700">WhatsApp</a>.</p>
+</div></footer>
+
+<div class="sticky"><a class="cta full" href="#comprar">Quero o Dose Leve · R$ 37,90</a></div>
+<script>
+{
+const s=document.querySelector('.sticky'),of=document.querySelector('#comprar');
+if(s&&of&&'IntersectionObserver' in window){new IntersectionObserver(es=>{for(const e of es)s.style.visibility=e.isIntersecting?'hidden':'visible'}).observe(of)}
+}
+</script>
+</body>
+</html>
